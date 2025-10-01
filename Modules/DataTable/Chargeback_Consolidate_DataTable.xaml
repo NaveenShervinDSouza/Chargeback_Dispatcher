@@ -1,0 +1,911 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Chargeback_Consolidate_DataTable" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:mg="clr-namespace:Microsoft.Graph;assembly=Microsoft.Graph" xmlns:n="clr-namespace:NovigoLibrary;assembly=NovigoLibrary" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="in_TransactionItem" Type="InArgument(sd:DataRow)" />
+    <x:Property Name="in_FilePath" Type="InArgument(x:String)" />
+    <x:Property Name="io_ChargebackData" Type="InOutArgument(sd:DataTable)" />
+    <x:Property Name="out_Consolidated" Type="OutArgument(x:Boolean)" />
+    <x:Property Name="in_ProcessDate" Type="InArgument(s:DateTime)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>1240,5028</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Chargeback_Consolidate_DataTable_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="62">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>NovigoLibrary</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.ComponentModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>System.Xml.Serialization</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.Excel</x:String>
+      <x:String>UiPath.Excel.Activities</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+      <x:String>Microsoft.Graph</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="120">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>NovigoLibrary</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+      <AssemblyReference>System.Data.SqlClient</AssemblyReference>
+      <AssemblyReference>UiPath.Studio.Constants</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities.ViewModels</AssemblyReference>
+      <AssemblyReference>System.Private.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.Linq.Async</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.EventBasedAsync</AssemblyReference>
+      <AssemblyReference>Microsoft.Win32.Primitives</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Primitives</AssemblyReference>
+      <AssemblyReference>System.Private.Xml</AssemblyReference>
+      <AssemblyReference>System.CodeDom</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Forms</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic.Core</AssemblyReference>
+      <AssemblyReference>System.Collections.NonGeneric</AssemblyReference>
+      <AssemblyReference>netstandard</AssemblyReference>
+      <AssemblyReference>Microsoft.Graph</AssemblyReference>
+      <AssemblyReference>Microsoft.Graph.Core</AssemblyReference>
+      <AssemblyReference>UiPath.MicrosoftOffice365</AssemblyReference>
+      <AssemblyReference>System.Linq.Async.Queryable</AssemblyReference>
+      <AssemblyReference>System.Linq.Expressions</AssemblyReference>
+      <AssemblyReference>System.Linq.Parallel</AssemblyReference>
+      <AssemblyReference>System.Collections.Immutable</AssemblyReference>
+      <AssemblyReference>System.Linq.Queryable</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldCollapseAll">True</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence sap2010:Annotation.AnnotationText="Workflow to consolidate all DataTable into one Table" DisplayName="Chargeback_Consolidate_DataTable" sap:VirtualizedContainerService.HintSize="512,4963" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="sd:DataTable" Name="ChargebackDT" />
+      <Variable x:TypeArguments="scg:List(x:String)" Name="ColumnList" />
+      <Variable x:TypeArguments="sd:DataTable" Name="BankDetailsDT" />
+      <Variable x:TypeArguments="sd:DataTable" Name="dt_BillDeskWorldPay" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        <x:Boolean x:Key="IsPinned">True</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <n:LE_Log Result="{x:Null}" DisplayName="Log - Consolidating" sap:VirtualizedContainerService.HintSize="450,192" sap2010:WorkflowViewState.IdRef="LE_Log_6" LogLevel="Info" LogMessage="[&quot;Consolidating &quot; + in_TransactionItem(&quot;Bank&quot;).ToString + &quot; chargeback report&quot;]" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </n:LE_Log>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="-Read excel sheet and rename column if duplicate column exist-&#xA;&#xA;* Read Each chargeback Report" DisplayName="Invoke Chargeback_AutoRenameColumn workflow" sap:VirtualizedContainerService.HintSize="450,185" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Modules\DataTable\Chargeback_AutoRenameColumn.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_FilePath">[in_FilePath]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_SheetName">Sheet1</InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_DataTable">[ChargebackDT]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <If Condition="[in_TransactionItem(&quot;Bank&quot;).ToString.equals(&quot;Billdesk&quot;)]" DisplayName="If - Billdesk &amp; World Pay" sap:VirtualizedContainerService.HintSize="450,342" sap2010:WorkflowViewState.IdRef="If_7">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence sap:VirtualizedContainerService.HintSize="300,80" sap2010:WorkflowViewState.IdRef="Sequence_16">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Assign DisplayName="Assign - Billdesk" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_7">
+            <Assign.To>
+              <OutArgument x:TypeArguments="sd:DataTable">[dt_BillDeskWorldPay]</OutArgument>
+            </Assign.To>
+            <Assign.Value>
+              <InArgument x:TypeArguments="sd:DataTable">[ChargebackDT.Clone]</InArgument>
+            </Assign.Value>
+          </Assign>
+          <ui:ForEach x:TypeArguments="x:String" CurrentIndex="{x:Null}" DisplayName="For Each" sap:VirtualizedContainerService.HintSize="434,266" sap2010:WorkflowViewState.IdRef="ForEach`1_6" Values="[Split(in_Config(&quot;ColumnsAddeBillDesk&amp;WorldPay&quot;).ToString,&quot;,&quot;)]">
+            <ui:ForEach.Body>
+              <ActivityAction x:TypeArguments="x:String">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:String" Name="currentItem" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Body" sap:VirtualizedContainerService.HintSize="300,80" sap2010:WorkflowViewState.IdRef="Sequence_15">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="[currentItem.ToString]" DataTable="[dt_BillDeskWorldPay]" DisplayName="Add Data Column - Billdesk and WorldPay" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_2">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:AddDataColumn>
+                </Sequence>
+              </ActivityAction>
+            </ui:ForEach.Body>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsPinned">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:ForEach>
+          <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="Bank Case Number1" DataTable="[ChargebackDT]" DisplayName="Add Data Column - Bank Case Number1" sap:VirtualizedContainerService.HintSize="434,186" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_13">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsPinned">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:AddDataColumn>
+          <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="Merchant Id1" DataTable="[ChargebackDT]" DisplayName="Add Data Column - Merchant id 1" sap:VirtualizedContainerService.HintSize="434,186" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_6">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsPinned">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:AddDataColumn>
+          <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="Transaction  Amount1" DataTable="[ChargebackDT]" DisplayName="Add Data Column - Amount in USD" sap:VirtualizedContainerService.HintSize="434,186" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_11">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsPinned">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:AddDataColumn>
+          <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="Dispute Reason1" DataTable="[ChargebackDT]" DisplayName="Add Data Column - Dispute Reason1" sap:VirtualizedContainerService.HintSize="434,186" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_7">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsPinned">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:AddDataColumn>
+          <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="Dispute Reason2" DataTable="[ChargebackDT]" DisplayName="Add Data Column - Dispute Reason2" sap:VirtualizedContainerService.HintSize="434,186" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_8">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsPinned">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:AddDataColumn>
+          <ui:InvokeCode ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Assign merchant ID to Merchant Id 1 only for Billdesk to keep Mer ID" Code="Try&#xA;in_dt_BillDesk.AsEnumerable.ToList.ForEach(Sub(row) row(&quot;Merchant Id1&quot;) = row(&quot;Merchant Id&quot;).tostring)&#xA;in_dt_BillDesk.AsEnumerable.ToList.ForEach(Sub(row) row(&quot;Dispute Reason1&quot;) = row(&quot;Dispute Reason&quot;).tostring)&#xA;in_dt_BillDesk.AsEnumerable.ToList.ForEach(Sub(row) row(&quot;Dispute Reason2&quot;) = row(&quot;Dispute Reason&quot;).tostring)&#xA;in_dt_BillDesk.AsEnumerable.ToList.ForEach(Sub(row) row(&quot;Transaction  Amount1&quot;) = row(&quot;Transaction  Amount&quot;).tostring)&#xA;in_dt_BillDesk.AsEnumerable.ToList.ForEach(Sub(row) row(&quot;Bank Case Number1&quot;) = row(&quot;Bank Case Number&quot;).tostring)&#xA;Catch e As Exception&#xA;Console.WriteLine(e.Message)&#xA;End try" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="434,207" sap2010:WorkflowViewState.IdRef="InvokeCode_7">
+            <ui:InvokeCode.Arguments>
+              <InOutArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_BillDesk">[ChargebackDT]</InOutArgument>
+            </ui:InvokeCode.Arguments>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:InvokeCode>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence sap:VirtualizedContainerService.HintSize="300,80" sap2010:WorkflowViewState.IdRef="Sequence_17">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <If Condition="[in_TransactionItem(&quot;Bank&quot;).ToString.equals(&quot;WorldPay&quot;)]" DisplayName="If - WorlPay" sap:VirtualizedContainerService.HintSize="334,262" sap2010:WorkflowViewState.IdRef="If_9">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsPinned">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <If.Then>
+              <Sequence sap:VirtualizedContainerService.HintSize="300,80" sap2010:WorkflowViewState.IdRef="Sequence_18">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="Original Settlement Amount1" DataTable="[ChargebackDT]" DisplayName="Add Data Column - Dispute Reason2" sap:VirtualizedContainerService.HintSize="334,186" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_12">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:AddDataColumn>
+                <ui:InvokeCode ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Assign Original Settlement Amount to Original Settlement Amount 1 only for Worldpay to keep Original Settlement Amount" Code="Try&#xA;in_dt_BillDesk.AsEnumerable.ToList.ForEach(Sub(row) row(&quot;Original Settlement Amount1&quot;) = row(&quot;Original Settlement Amount&quot;).tostring)&#xA;Catch e As Exception&#xA;Console.WriteLine(e.Message)&#xA;End try" DisplayName="Invoke Code" sap:VirtualizedContainerService.HintSize="334,222" sap2010:WorkflowViewState.IdRef="InvokeCode_9">
+                  <ui:InvokeCode.Arguments>
+                    <InOutArgument x:TypeArguments="sd:DataTable" x:Key="in_dt_BillDesk">[ChargebackDT]</InOutArgument>
+                  </ui:InvokeCode.Arguments>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:InvokeCode>
+              </Sequence>
+            </If.Then>
+            <If.Else>
+              <Sequence sap2010:WorkflowViewState.IdRef="Sequence_20" />
+            </If.Else>
+          </If>
+        </Sequence>
+      </If.Else>
+    </If>
+    <n:LE_Log Result="{x:Null}" DisplayName="Log - Chargeback data" sap:VirtualizedContainerService.HintSize="450,192" sap2010:WorkflowViewState.IdRef="LE_Log_1" LogLevel="Info" LogMessage="[&quot;Chargeback report read &quot; + in_FilePath]" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </n:LE_Log>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="-Read excel sheet and rename column if duplicate column exist-&#xA;&#xA;* Read BankReport sheet" DisplayName="Invoke Chargeback_AutoRenameColumn workflow" sap:VirtualizedContainerService.HintSize="450,185" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Modules\DataTable\Chargeback_AutoRenameColumn.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="in_FilePath">[in_Config("BotConfigurationFile").ToString]</InArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_SheetName">[in_Config("ColumnMapping_SheetName").ToString]</InArgument>
+        <OutArgument x:TypeArguments="sd:DataTable" x:Key="out_DataTable">[BankDetailsDT]</OutArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <n:LE_Log Result="{x:Null}" DisplayName="Log - Bank report sheet" sap:VirtualizedContainerService.HintSize="450,192" sap2010:WorkflowViewState.IdRef="LE_Log_2" LogLevel="Info" LogMessage="Bank details sheet read." LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </n:LE_Log>
+    <Assign sap2010:Annotation.AnnotationText="Get Columns from bank details sheet which need to be kept from chargeback reports" DisplayName="Assign - Get required columns" sap:VirtualizedContainerService.HintSize="450,124" sap2010:WorkflowViewState.IdRef="Assign_1">
+      <Assign.To>
+        <OutArgument x:TypeArguments="scg:List(x:String)">[ColumnList]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="scg:List(x:String)">[BankDetailsDT.AsEnumerable.Select(Function(x) x(in_TransactionItem("Bank").ToString).ToString).Where(Function(y) Not String.IsNullOrEmpty(y)).ToList]</InArgument>
+      </Assign.Value>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </Assign>
+    <ui:InvokeCode ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Code to remove unwanted columns which is not requied to create master report." Code="Dim RemoveList As List(Of String) = io_DataTable.Columns.Cast(Of System.Data.DataColumn).Select(Function(x) x.ColumnName).ToList().Except(in_ColumnList).ToList()&#xA;&#xA;For Each col As String In RemoveList&#xA;&#x9;io_DataTable.Columns.Remove(col)&#xA;Next" DisplayName="Invoke code - Modify columns" sap:VirtualizedContainerService.HintSize="450,207" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+      <ui:InvokeCode.Arguments>
+        <InOutArgument x:TypeArguments="sd:DataTable" x:Key="io_DataTable">[ChargebackDT]</InOutArgument>
+        <InArgument x:TypeArguments="scg:List(x:String)" x:Key="in_ColumnList">[ColumnList]</InArgument>
+      </ui:InvokeCode.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeCode>
+    <n:LE_Log Result="{x:Null}" DisplayName="Log - Columns filtered" sap:VirtualizedContainerService.HintSize="450,192" sap2010:WorkflowViewState.IdRef="LE_Log_3" LogLevel="Info" LogMessage="Required columns filtered from chargeback report" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </n:LE_Log>
+    <ui:ForEach x:TypeArguments="sd:DataColumn" CurrentIndex="{x:Null}" sap2010:Annotation.AnnotationText="Loop through each column in Chargeback report DT and rename it according to template DT" DisplayName="For Each - Column in Chargeback report" sap:VirtualizedContainerService.HintSize="450,308" sap2010:WorkflowViewState.IdRef="ForEach`1_3" Values="[ChargebackDT.Columns]">
+      <ui:ForEach.Body>
+        <ActivityAction x:TypeArguments="sd:DataColumn">
+          <ActivityAction.Argument>
+            <DelegateInArgument x:TypeArguments="sd:DataColumn" Name="Col" />
+          </ActivityAction.Argument>
+          <Sequence sap2010:Annotation.AnnotationText="Rename column name comparing with BankReport DT." DisplayName="Body - Rename columns" sap:VirtualizedContainerService.HintSize="300,80" sap2010:WorkflowViewState.IdRef="Sequence_2">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="x:String" Name="ToBe_ColumnValue" />
+            </Sequence.Variables>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <ui:LookupDataTable LookupColumnIndex="{x:Null}" LookupDataColumn="{x:Null}" RowIndex="{x:Null}" TargetColumnIndex="{x:Null}" TargetDataColumn="{x:Null}" sap2010:Annotation.AnnotationText="Get the to be column value from Bankreport DT, column structure sheeet" DataTable="[BankDetailsDT]" DisplayName="Lookup Table - Get Column value" sap:VirtualizedContainerService.HintSize="434,334" sap2010:WorkflowViewState.IdRef="LookupDataTable_1" LookupColumnName="[in_TransactionItem(&quot;Bank&quot;).ToString]" LookupValue="[Col.ColumnName]" TargetColumnName="Template">
+              <ui:LookupDataTable.CellValue>
+                <OutArgument x:TypeArguments="x:String">[ToBe_ColumnValue]</OutArgument>
+              </ui:LookupDataTable.CellValue>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:LookupDataTable>
+            <Assign sap2010:Annotation.AnnotationText="Rename column vlaue according to template" DisplayName="Assign - Rename Column" sap:VirtualizedContainerService.HintSize="434,112" sap2010:WorkflowViewState.IdRef="Assign_2">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[ChargebackDT.Columns(col.ColumnName).ColumnName]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[if(String.IsNullOrEmpty(ToBe_ColumnValue), Col.ColumnName, ToBe_ColumnValue)]</InArgument>
+              </Assign.Value>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </Assign>
+          </Sequence>
+        </ActivityAction>
+      </ui:ForEach.Body>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:ForEach>
+    <n:LE_Log Result="{x:Null}" DisplayName="Log - Columns Renamed" sap:VirtualizedContainerService.HintSize="450,192" sap2010:WorkflowViewState.IdRef="LE_Log_4" LogLevel="Info" LogMessage="Columns renamed according to Main DT" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </n:LE_Log>
+    <ui:InvokeCode ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Code to Change Datatype of each data column in Table&#xA;Add few new columns to the table. and add default vlaue to aquiring bank" Code="Dim TempDT As DataTable = io_DataTable.Copy()&#xA;Dim CloneDT As DataTable = TempDT.Clone()&#xA;io_DataTable = New DataTable&#xA;&#xA;If Not CloneDT.Columns.Contains(&quot;BIN&quot;) Then&#xA;&#x9;CloneDT.Columns.Add(New DataColumn(&quot;BIN&quot;, GetType(String)))&#xA;End If&#xA;&#xA;If Not CloneDT.Columns.Contains(&quot;Acquiring Bank&quot;) Then&#xA;&#x9;CloneDT.Columns.Add(New DataColumn(&quot;Acquiring Bank&quot;, GetType(String)))&#xA;End If&#xA;&#xA;CloneDT.Columns.Add(New DataColumn(&quot;Timestamp&quot;, GetType(String)))&#xA;CloneDT.Columns.Add(New DataColumn(&quot;Remark by BOT&quot;, GetType(String)))&#xA;&#xA;If Not CloneDT.Columns.Contains(&quot;Ticket #&quot;) Then&#xA;&#x9;CloneDT.Columns.Add(New DataColumn(&quot;Ticket #&quot;, GetType(String)))&#xA;End If&#xA;&#xA;If Not CloneDT.Columns.Contains(&quot;Currency&quot;) Then&#xA;&#x9;CloneDT.Columns.Add(New DataColumn(&quot;Currency&quot;, GetType(String)))&#xA;End If&#xA;&#xA;If Not CloneDT.Columns.Contains(&quot;Channel&quot;) Then&#xA;&#x9;CloneDT.Columns.Add(New DataColumn(&quot;Channel&quot;, GetType(String)))&#xA;End If&#xA;&#xA;If Not CloneDT.Columns.Contains(&quot;PNR&quot;) Then&#xA;&#x9;CloneDT.Columns.Add(New DataColumn(&quot;PNR&quot;, GetType(String)))&#xA;End If&#xA;&#xA;CloneDT.Columns(&quot;Acquiring Bank&quot;).DefaultValue = in_BankName&#xA;&#xA;For Each col As DataColumn In CloneDT.Columns&#xA;&#x9;CloneDT.Columns(col.ColumnName).DataType = GetType(String)&#xA;Next&#xA;&#xA;For Each row As DataRow In TempDT.Rows&#xA;&#x9;CloneDT.ImportRow(row)&#xA;Next&#xA;&#xA;io_DataTable = CloneDT" DisplayName="Invoke code - Change Column DataType" sap:VirtualizedContainerService.HintSize="450,222" sap2010:WorkflowViewState.IdRef="InvokeCode_2">
+      <ui:InvokeCode.Arguments>
+        <InOutArgument x:TypeArguments="sd:DataTable" x:Key="io_DataTable">[ChargebackDT]</InOutArgument>
+        <InArgument x:TypeArguments="x:String" x:Key="in_BankName">[in_TransactionItem("Bank").ToString]</InArgument>
+      </ui:InvokeCode.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeCode>
+    <ui:InvokeCode ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Modify column values of BIN and Mer# Name and mask card number" Code="Console.WriteLine(&quot;Adding new column values&quot;)&#xA;&#xA;Try&#x9;&#xA;&#x9;If io_DataTable.columns.Contains(&quot;Card No&quot;) Then&#xA;&#x9;&#x9;For Each row As DataRow In io_DataTable.Rows&#xA;&#x9;&#x9;&#x9;'Assign Bin Value based on first 6 values from card no field&#xA;&#x9;&#x9;&#x9;If (Not String.IsNullOrEmpty(row(&quot;Card No&quot;).ToString) AndAlso row(&quot;Card No&quot;).ToString.Length &gt; 5) Then&#xA;&#x9;&#x9;&#x9;&#x9;row(&quot;BIN&quot;) = row(&quot;Card No&quot;).ToString.Substring(0, 6)&#xA;&#x9;&#x9;&#x9;End If&#xA;&#x9;&#x9;&#x9;'Mask card no. field i.e. Add x for digits after position 6&#xA;&#x9;&#x9;&#x9;If (Not String.IsNullOrEmpty(row(&quot;Card No&quot;).ToString)) Then&#xA;&#x9;&#x9;&#x9;&#x9;row(&quot;Card No&quot;) = row(&quot;Card No&quot;).ToString.Replace(row(&quot;Card No&quot;).ToString.Substring(6, 6), &quot;xxxxxx&quot;)&#xA;&#x9;&#x9;&#x9;End If&#xA;&#x9;&#x9;Next&#xA;&#x9;Else&#xA;&#x9;&#x9;Console.WriteLine(&quot;Column 'Card No' not found&quot;)&#xA;&#x9;End If&#xA;Catch exp As Exception&#xA;&#x9;Console.WriteLine(exp.Message + &quot; &quot; + exp.Source)&#xA;End Try&#xA;&#xA;Try&#xA;&#x9;If io_DataTable.columns.Contains(&quot;Mer# Name&quot;) Then&#xA;&#x9;&#x9;For Each row As DataRow In io_DataTable.Rows&#x9;&#xA;&#x9;&#x9;&#x9;'Replace Ticket number With Etihad&#xA;&#x9;&#x9;&#x9;If (Not String.IsNullOrEmpty(row(&quot;Mer# Name&quot;).ToString)) Then&#xA;&#x9;&#x9;&#x9;&#x9;row(&quot;Mer# Name&quot;) = system.Text.RegularExpressions.Regex.Replace(row(&quot;Mer# Name&quot;).ToString, &quot;^[^\d]*&quot;, &quot;ETIHAD AIRWAYS &quot;)&#xA;&#x9;&#x9;&#x9;End If&#xA;&#x9;&#x9;Next&#xA;&#x9;End If&#xA;Catch exp As Exception&#xA;&#x9;Console.WriteLine(exp.Message + &quot; &quot; + exp.Source)&#xA;End Try" DisplayName="Invoke code - Modify Column value" sap:VirtualizedContainerService.HintSize="450,207" sap2010:WorkflowViewState.IdRef="InvokeCode_3">
+      <ui:InvokeCode.Arguments>
+        <InOutArgument x:TypeArguments="sd:DataTable" x:Key="io_DataTable">[ChargebackDT]</InOutArgument>
+      </ui:InvokeCode.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeCode>
+    <Sequence sap2010:Annotation.AnnotationText="Assign currency and channel columns taking MID as reference From MID list excel file" DisplayName="Assign Channel &amp;Curency" sap:VirtualizedContainerService.HintSize="450,123" sap2010:WorkflowViewState.IdRef="Sequence_3">
+      <Sequence.Variables>
+        <Variable x:TypeArguments="sd:DataTable" Name="DtMID" />
+        <Variable x:TypeArguments="x:String" Name="MIDListFileName" />
+      </Sequence.Variables>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <Assign DisplayName="Assign - MID List File" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_4">
+        <Assign.To>
+          <OutArgument x:TypeArguments="x:String">[MIDListFileName]</OutArgument>
+        </Assign.To>
+        <Assign.Value>
+          <InArgument x:TypeArguments="x:String">[System.IO.Path.Combine(in_Config("MIDList_RootFolder").ToString, in_Config("MIDList_FilePath").ToString)]</InArgument>
+        </Assign.Value>
+      </Assign>
+      <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[DtMID]" DisplayName="Read Range - MID list" sap:VirtualizedContainerService.HintSize="434,88" sap2010:WorkflowViewState.IdRef="ReadRange_1" SheetName="[in_Config(&quot;MIDList_SheetName&quot;).ToString]" WorkbookPath="[MIDListFileName]">
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:ReadRange>
+      <ui:InvokeCode ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Update currency and Channel" Code="Dim CurrencyDict As Dictionary(Of String, String) = New Dictionary(Of String, String)&#xA;Dim ChannelDict As Dictionary(Of String, String) = New Dictionary(Of String, String)&#xA;&#xA;Try&#xA;&#x9;&#xA;&#x9;in_MidDT = in_MidDt.AsEnumerable.GroupBy(Function(x) x(&quot;MID&quot;).ToString).Select(Function(y) y.First).CopyToDatatable()&#xA;&#x9;CurrencyDict = in_MidDT.AsEnumerable.ToDictionary(Function(x) x(&quot;MID&quot;).ToString.Trim, Function(y) y(&quot;CURRENCY&quot;).ToString.Trim)&#xA;&#x9;ChannelDict = in_MidDT.AsEnumerable.ToDictionary(Function(x) x(&quot;MID&quot;).ToString.Trim, Function(y) y(&quot;CHANNEL&quot;).ToString.Trim)&#xA;&#x9;&#xA;&#x9;For Each row As DataRow In io_ChargebackDT.Rows&#xA;&#x9;&#x9;If(Not String.IsNullOrEmpty(row(&quot;Mer Id&quot;).ToString) AndAlso CurrencyDict.ContainsKey(row(&quot;Mer Id&quot;).ToString.Trim))&#xA;&#x9;&#x9;&#x9;row(&quot;Currency&quot;) = If(String.IsNullOrEmpty(CurrencyDict(row(&quot;Mer Id&quot;).ToString.Trim)), &quot;&quot;, CurrencyDict(row(&quot;Mer Id&quot;).ToString.Trim))&#xA;&#x9;&#x9;&#x9;row(&quot;Channel&quot;) = If(String.IsNullOrEmpty(ChannelDict(row(&quot;Mer Id&quot;).ToString.Trim)), &quot;&quot;, ChannelDict(row(&quot;Mer Id&quot;).ToString.Trim))&#xA;&#x9;&#x9;End If&#xA;&#x9;Next&#xA;&#xA;Catch exp As Exception&#xA;&#x9;Console.WriteLine(exp.Message)&#xA;End Try" DisplayName="Invoke code - Update currency and Channel" sap:VirtualizedContainerService.HintSize="434,196" sap2010:WorkflowViewState.IdRef="InvokeCode_4">
+        <ui:InvokeCode.Arguments>
+          <InOutArgument x:TypeArguments="sd:DataTable" x:Key="io_ChargebackDT">[ChargebackDT]</InOutArgument>
+          <InArgument x:TypeArguments="sd:DataTable" x:Key="in_MidDT">[DtMID]</InArgument>
+        </ui:InvokeCode.Arguments>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:InvokeCode>
+    </Sequence>
+    <Sequence sap2010:Annotation.AnnotationText="Format all dates into single format" DisplayName="Format dates" sap:VirtualizedContainerService.HintSize="450,112" sap2010:WorkflowViewState.IdRef="Sequence_4">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <ui:InvokeCode ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Format all dates into one form. Transaction date. Request date and time limit." Code="Dim RequestDate As String&#xA;Dim TimeLimit As String&#xA;Dim TransDate As String&#xA;Dim RequestDateArr As String() = Split(in_TransactionItem(&quot;Request Sent&quot;).ToString, &quot;,&quot;).Select(Function(x) x.Trim).ToArray()&#xA;Dim TimeLimitArr As String() = Split(in_TransactionItem(&quot;Time Limit&quot;).ToString, &quot;,&quot;).Select(Function(x) x.Trim).ToArray()&#xA;Dim TransDateArr As String() = Split(in_TransactionItem(&quot;Transaction Date&quot;).ToString, &quot;,&quot;).Select(Function(x) x.Trim).ToArray()&#xA;&#xA;Try&#xA;&#x9;For Each row As DataRow In io_DataTable.Rows&#xA;&#x9;&#x9;&#xA;&#x9;&#x9;If (Not String.IsNullOrEmpty(row(&quot;Request Sent on&quot;).ToString)) Then&#xA;&#x9;&#x9;&#x9;Try&#xA;&#x9;&#x9;&#x9;&#x9;RequestDate = Split(row(&quot;Request Sent on&quot;).ToString, &quot; &quot;)(0).Trim&#xA;&#x9;&#x9;&#x9;&#x9;row(&quot;Request Sent on&quot;) = Datetime.ParseExact(RequestDate, RequestDateArr, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None).ToString(&quot;dd-MMM-yyyy&quot;)&#xA;&#x9;&#x9;&#x9;Catch exp As Exception&#xA;&#x9;&#x9;&#x9;&#x9;Console.WriteLine(exp.Message)&#xA;&#x9;&#x9;&#x9;End Try&#xA;&#x9;&#x9;End If&#xA;&#x9;&#x9;&#xA;&#x9;If(Not (in_TransactionItem(&quot;Bank&quot;).ToString.ToLower.Equals(&quot;worldpay&quot;))) Then&#xA;&#x9;&#x9;If (Not String.IsNullOrEmpty(row(&quot;Time Limit&quot;).ToString)) Then&#xA;&#x9;&#x9;&#x9;Try&#xA;&#x9;&#x9;&#x9;&#x9;TimeLimit = Split(row(&quot;Time Limit&quot;).ToString, &quot; &quot;)(0).Trim&#xA;&#x9;&#x9;&#x9;&#x9;If TimeLimit.IsNumeric Then&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;row(&quot;Time Limit&quot;) = Datetime.ParseExact(row(&quot;Request Sent on&quot;).ToString, &quot;dd-MMM-yyyy&quot;, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None).AddDays(CInt(TimeLimit)).ToString(&quot;dd-MMM-yyyy&quot;)&#xA;&#x9;&#x9;&#x9;&#x9;Else&#xA;&#x9;&#x9;&#x9;&#x9;&#x9;row(&quot;Time Limit&quot;) = Datetime.ParseExact(TimeLimit, TimeLimitArr, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None).ToString(&quot;dd-MMM-yyyy&quot;)&#xA;&#x9;&#x9;&#x9;End If&#x9;&#xA;&#x9;&#x9;&#x9;Catch exp As Exception&#xA;&#x9;&#x9;&#x9;&#x9;Console.WriteLine(exp.Message)&#xA;&#x9;&#x9;&#x9;End Try&#xA;&#x9;&#x9;End If&#xA;&#x9;&#x9;End If&#x9;&#xA;&#x9;&#x9;&#xA;&#x9;&#x9;If (Not String.IsNullOrEmpty(row(&quot;Trns#Date&quot;).ToString)) Then&#xA;&#x9;&#x9;&#x9;Try&#xA;&#x9;&#x9;&#x9;&#x9;TransDate = Split(row(&quot;Trns#Date&quot;).ToString, &quot; &quot;)(0).Trim&#xA;&#x9;&#x9;&#x9;&#x9;row(&quot;Trns#Date&quot;) = Datetime.ParseExact(TransDate, TransDateArr, System.Globalization.CultureInfo.InvariantCulture, System.Globalization.DateTimeStyles.None).ToString(&quot;dd-MMM-yyyy&quot;)&#xA;&#x9;&#x9;&#x9;Catch exp As Exception&#xA;&#x9;&#x9;&#x9;&#x9;Console.WriteLine(exp.Message)&#xA;&#x9;&#x9;&#x9;End Try&#xA;&#x9;&#x9;End If&#xA;&#x9;&#x9;&#xA;&#x9;Next&#xA;&#x9;&#xA;Catch exp As Exception&#xA;&#x9;Console.WriteLine(exp.Message)&#xA;End Try" DisplayName="Invoke code - Format date" sap:VirtualizedContainerService.HintSize="388,207" sap2010:WorkflowViewState.IdRef="InvokeCode_5">
+        <ui:InvokeCode.Arguments>
+          <InOutArgument x:TypeArguments="sd:DataTable" x:Key="io_DataTable">[ChargebackDT]</InOutArgument>
+          <InArgument x:TypeArguments="sd:DataRow" x:Key="in_TransactionItem">[in_TransactionItem]</InArgument>
+        </ui:InvokeCode.Arguments>
+        <sap:WorkflowViewStateService.ViewState>
+          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          </scg:Dictionary>
+        </sap:WorkflowViewStateService.ViewState>
+      </ui:InvokeCode>
+    </Sequence>
+    <If Condition="[in_TransactionItem(&quot;Bank&quot;).ToString.equals(&quot;Billdesk&quot;) AndAlso ChargebackDT.AsEnumerable.Any]" DisplayName="If - Bank - Bill desk" sap:VirtualizedContainerService.HintSize="450,342" sap2010:WorkflowViewState.IdRef="If_5">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence sap:VirtualizedContainerService.HintSize="300,80" sap2010:WorkflowViewState.IdRef="Sequence_11">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="Modules\Portal\Chargeback_GetTicketNo_BillDesk.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="334,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_7" UnSafe="False" WorkflowFileName="Modules\Portal\Chargeback_GetTicketNo_BillDesk.xaml">
+            <ui:InvokeWorkflowFile.Arguments>
+              <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">
+                <VisualBasicValue x:TypeArguments="scg:Dictionary(x:String, x:Object)" ExpressionText="in_Config" />
+              </InArgument>
+              <InOutArgument x:TypeArguments="sd:DataTable" x:Key="io_dt_ChargeBackFile">
+                <VisualBasicReference x:TypeArguments="sd:DataTable" ExpressionText="ChargebackDT" />
+              </InOutArgument>
+              <InOutArgument x:TypeArguments="sd:DataTable" x:Key="io_dt_BilldeskWorldPay">
+                <VisualBasicReference x:TypeArguments="sd:DataTable" ExpressionText="dt_BillDeskWorldPay" />
+              </InOutArgument>
+              <InArgument x:TypeArguments="s:DateTime" x:Key="in_ProcessDate">
+                <VisualBasicValue x:TypeArguments="s:DateTime" ExpressionText="in_ProcessDate" />
+              </InArgument>
+            </ui:InvokeWorkflowFile.Arguments>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsPinned">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:InvokeWorkflowFile>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence sap:VirtualizedContainerService.HintSize="300,80" sap2010:WorkflowViewState.IdRef="Sequence_12">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </If.Else>
+    </If>
+    <If Condition="[in_TransactionItem(&quot;Bank&quot;).ToString.equals(&quot;Billdesk&quot;) OrElse in_TransactionItem(&quot;Bank&quot;).ToString.equals(&quot;WorldPay&quot;)]" DisplayName="If - Bank - Bill desk and worldpay - Currency coversion to USD" sap:VirtualizedContainerService.HintSize="450,262" sap2010:WorkflowViewState.IdRef="If_10">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <Sequence sap:VirtualizedContainerService.HintSize="600,3408" sap2010:WorkflowViewState.IdRef="Sequence_21">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="x:String" Name="DownloadedBKRFilePath" />
+            <Variable x:TypeArguments="x:String" Name="CurrentRootPath" />
+            <Variable x:TypeArguments="x:String" Name="fileName" />
+            <Variable x:TypeArguments="mg:DriveItem" Name="BKRDriveItem" />
+          </Sequence.Variables>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <Sequence DisplayName="Currency coversion to USD using BHK file from sharepoint" sap:VirtualizedContainerService.HintSize="558,3320" sap2010:WorkflowViewState.IdRef="Sequence_22">
+            <Sequence.Variables>
+              <Variable x:TypeArguments="s:DateTime" Name="DateForWhichReportIsBeingPrepared" />
+              <Variable x:TypeArguments="sd:DataTable" Name="dt_BKR" />
+              <Variable x:TypeArguments="sd:DataTable" Name="dt_AgingReport" />
+              <Variable x:TypeArguments="x:String" Name="bkrFilePath" />
+              <Variable x:TypeArguments="s:String[]" Name="agingReportPatharray" />
+              <Variable x:TypeArguments="x:String" Name="agingReportPath" />
+            </Sequence.Variables>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+            <Assign DisplayName="Assign - DateForWhichReportIsBeingPrepared" sap:VirtualizedContainerService.HintSize="496,82" sap2010:WorkflowViewState.IdRef="Assign_9">
+              <Assign.To>
+                <OutArgument x:TypeArguments="s:DateTime">[DateForWhichReportIsBeingPrepared]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="s:DateTime">[in_ProcessDate]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Creates root path of month folder in shared path" DisplayName="Invoke CheckForRootPath workflow" sap:VirtualizedContainerService.HintSize="496,144" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_8" UnSafe="False" WorkflowFileName="BKRSharePointWorkflows\CheckForRootPath.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_CurrentRootPath">[CurrentRootPath]</OutArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_CASSorNonCASS">Non CASS</InArgument>
+                <InArgument x:TypeArguments="s:DateTime" x:Key="in_DateForWhichReportIsBeingPrepared">[DateForWhichReportIsBeingPrepared]</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:InvokeWorkflowFile>
+            <Sequence DisplayName="Get File Name" sap:VirtualizedContainerService.HintSize="496,681" sap2010:WorkflowViewState.IdRef="Sequence_24">
+              <Sequence.Variables>
+                <Variable x:TypeArguments="x:String" Name="fileExtension" />
+                <Variable x:TypeArguments="x:String" Name="textBeforeHyphen" />
+                <Variable x:TypeArguments="x:String" Name="fileDateAfterHyphen" />
+                <Variable x:TypeArguments="x:Int32" Name="numberOfMonthsPriorToDownload" />
+              </Sequence.Variables>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <Assign DisplayName="Assign - numberOfMonthsPriorToDownload" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_10">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:Int32">[numberOfMonthsPriorToDownload]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:Int32">[CInt(in_Config("NumberOfMonthsPriorToDownload").ToString)]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Assign - fileExtension" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_11">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[fileExtension]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[in_Config("DownloadFileExtension").ToString]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Assign - textBeforeHyphen" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_12">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[textBeforeHyphen]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[in_Config("DownloadFileTextBeforeHyphen").ToString]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Assign - fileDate" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_13">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[fileDateAfterHyphen]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[DateForWhichReportIsBeingPrepared.AddMonths(-numberOfMonthsPriorToDownload).ToString(in_Config("DownloadFileDateAfterHyphenFormat").ToString)]</InArgument>
+                </Assign.Value>
+              </Assign>
+              <Assign DisplayName="Assign - fileName" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_14">
+                <Assign.To>
+                  <OutArgument x:TypeArguments="x:String">[fileName]</OutArgument>
+                </Assign.To>
+                <Assign.Value>
+                  <InArgument x:TypeArguments="x:String">[textBeforeHyphen+" - "+fileDateAfterHyphen+fileExtension]</InArgument>
+                </Assign.Value>
+              </Assign>
+            </Sequence>
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="SharePoint_CheckIfFileOrFolderExists.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="496,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_9" UnSafe="False" WorkflowFileName="BKRSharePointWorkflows\SharePoint_CheckIfFileOrFolderExists.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_SubFolderPath" />
+                <InArgument x:TypeArguments="x:String" x:Key="in_SiteURL">[in_Config("BKRSharePointSiteURL").ToString]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_SearchFileOrFolderName">[fileName]</InArgument>
+                <OutArgument x:TypeArguments="mg:DriveItem" x:Key="out_DriveItem">[BKRDriveItem]</OutArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_DriveName">[in_Config("BKRSharePointDriveName").ToString]</InArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:InvokeWorkflowFile>
+            <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" DisplayName="SharePoint_DownloadFile.xaml - Invoke Workflow File" sap:VirtualizedContainerService.HintSize="496,113" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_10" UnSafe="False" WorkflowFileName="BKRSharePointWorkflows\SharePoint_DownloadFile.xaml">
+              <ui:InvokeWorkflowFile.Arguments>
+                <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+                <InArgument x:TypeArguments="mg:DriveItem" x:Key="in_DriveItem">[BKRDriveItem]</InArgument>
+                <InArgument x:TypeArguments="x:String" x:Key="in_DownloadedFilePath">[in_Config("DefaultDownloadsPath").ToString]</InArgument>
+                <OutArgument x:TypeArguments="x:String" x:Key="out_BKRFilePath">[bkrFilePath]</OutArgument>
+              </ui:InvokeWorkflowFile.Arguments>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:InvokeWorkflowFile>
+            <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[dt_BKR]" DisplayName="Read Range Workbook - BKR" sap:VirtualizedContainerService.HintSize="496,88" sap2010:WorkflowViewState.IdRef="ReadRange_2" SheetName="BKR" WorkbookPath="[bkrFilePath]">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:ReadRange>
+            <Assign DisplayName="Assign - Filter for USD" sap:VirtualizedContainerService.HintSize="496,82" sap2010:WorkflowViewState.IdRef="Assign_15">
+              <Assign.To>
+                <OutArgument x:TypeArguments="sd:DataTable">[dt_BKR]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="sd:DataTable">[dt_BKR.AsEnumerable.Where(Function(X) X("To Currency").ToString.Equals("USD")).CopyToDataTable]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:AddDataColumn x:TypeArguments="x:Object" AllowDBNull="{x:Null}" AutoIncrement="{x:Null}" Column="{x:Null}" DefaultValue="{x:Null}" MaxLength="{x:Null}" Unique="{x:Null}" ColumnName="SAP Reference" DataTable="[ChargebackDT]" DisplayName="Add Data Column - SAP Reference" sap:VirtualizedContainerService.HintSize="496,186" sap2010:WorkflowViewState.IdRef="AddDataColumn`1_9">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:AddDataColumn>
+            <ui:CommentOut DisplayName="Comment Out" sap:VirtualizedContainerService.HintSize="496,52" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+              <ui:CommentOut.Body>
+                <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="450,199" sap2010:WorkflowViewState.IdRef="Sequence_30">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:ReadRange Range="{x:Null}" AddHeaders="True" DataTable="[dt_AgingReport]" DisplayName="Read Range Workbook - Aging Report" sap:VirtualizedContainerService.HintSize="388,88" sap2010:WorkflowViewState.IdRef="ReadRange_3" SheetName="[in_Config(&quot;AgingReportSheet&quot;).ToString]" WorkbookPath="[in_Config(&quot;AgingReportPath&quot;).ToString]">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:ReadRange>
+                </Sequence>
+              </ui:CommentOut.Body>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:CommentOut>
+            <Assign DisplayName="Assign - Aging report" sap:VirtualizedContainerService.HintSize="496,82" sap2010:WorkflowViewState.IdRef="Assign_17">
+              <Assign.To>
+                <OutArgument x:TypeArguments="s:String[]">[agingReportPatharray]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="s:String[]">[system.io.Directory.GetFiles(in_Config("AgingReportPath").ToString.Replace("YYYY",now.ToString("yyyy")).Replace("MM MMM yyyy",now.ToString("MM MMM yyyy")).Replace("MMM yyyy",now.ToString("MMM yyyy")))]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Assign - 3000 Aging report" sap:VirtualizedContainerService.HintSize="496,82" sap2010:WorkflowViewState.IdRef="Assign_18">
+              <Assign.To>
+                <OutArgument x:TypeArguments="s:String[]">[agingReportPatharray]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="s:String[]">[agingReportPatharray.Where(Function(X) X.Contains(in_Config("AgingReportNameNumber").ToString)).ToArray]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign DisplayName="Assign - 3000 Aging report" sap:VirtualizedContainerService.HintSize="496,82" sap2010:WorkflowViewState.IdRef="Assign_19">
+              <Assign.To>
+                <OutArgument x:TypeArguments="s:String[]">[agingReportPatharray]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="s:String[]">[agingReportPatharray.OrderByDescending(function(a) system.io.file.GetLastWriteTime(a)).where(function(a) system.io.file.GetLastWriteTime(a).Year = Now.Year).ToArray]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <Assign sap:VirtualizedContainerService.HintSize="496,82" sap2010:WorkflowViewState.IdRef="Assign_20">
+              <Assign.To>
+                <OutArgument x:TypeArguments="x:String">[agingReportPath]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="x:String">[agingReportPatharray.First]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:ExcelApplicationScope Password="{x:Null}" CreateNewFile="False" DisplayName="Excel Application Scope  - Aging Report" sap:VirtualizedContainerService.HintSize="496,191" sap2010:WorkflowViewState.IdRef="ExcelApplicationScope_1" InstanceCachePeriod="3000" Visible="False" WorkbookPath="[agingReportPath]">
+              <ui:ExcelApplicationScope.Body>
+                <ActivityAction x:TypeArguments="ui:WorkbookApplication">
+                  <ActivityAction.Argument>
+                    <DelegateInArgument x:TypeArguments="ui:WorkbookApplication" Name="ExcelWorkbookScope" />
+                  </ActivityAction.Argument>
+                  <Sequence DisplayName="Do" sap:VirtualizedContainerService.HintSize="450,81" sap2010:WorkflowViewState.IdRef="Sequence_29">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <ui:ExcelReadRange AddHeaders="True" DataTable="[dt_AgingReport]" DisplayName="Read Range - Aging Report" sap:VirtualizedContainerService.HintSize="388,60" sap2010:WorkflowViewState.IdRef="ExcelReadRange_1" SheetName="[in_Config(&quot;AgingReportSheet&quot;).ToString]">
+                      <ui:ExcelReadRange.Range>
+                        <InArgument x:TypeArguments="x:String">
+                          <Literal x:TypeArguments="x:String" Value="" />
+                        </InArgument>
+                      </ui:ExcelReadRange.Range>
+                      <sap:WorkflowViewStateService.ViewState>
+                        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                        </scg:Dictionary>
+                      </sap:WorkflowViewStateService.ViewState>
+                    </ui:ExcelReadRange>
+                  </Sequence>
+                </ActivityAction>
+              </ui:ExcelApplicationScope.Body>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:ExcelApplicationScope>
+            <Assign DisplayName="Assign - Filter column&quot;BD Profile&quot; to credit card chargeback" sap:VirtualizedContainerService.HintSize="496,82" sap2010:WorkflowViewState.IdRef="Assign_16">
+              <Assign.To>
+                <OutArgument x:TypeArguments="sd:DataTable">[dt_AgingReport]</OutArgument>
+              </Assign.To>
+              <Assign.Value>
+                <InArgument x:TypeArguments="sd:DataTable">[dt_AgingReport.AsEnumerable.Where(Function(X) X(in_Config("BDProfileColumnName").ToString).ToString.ToLower.Equals(in_Config("BDProfileValue").ToString)).CopyToDataTable]</InArgument>
+              </Assign.Value>
+            </Assign>
+            <ui:InvokeCode ContinueOnError="{x:Null}" Code="Try&#xA;dt_ChargeBack.AsEnumerable.ToList.ForEach(Sub(row) row(&quot;Amnt(usd)&quot;) = If(row(&quot;Currency&quot;).ToString.Tolower.equals(&quot;usd&quot;),row(&quot;Tranx Amnt&quot;).tostring,math.Round((CDbl(row(&quot;Tranx Amnt&quot;).tostring) * CDbl(dt_BKR.AsEnumerable.Where(Function(X) X(&quot;From Currency&quot;).ToString.ToLower.Equals(row(&quot;Currency&quot;).ToString.tolower))(0)(&quot;Rate&quot;).tostring)),2).ToString))&#xA;dt_ChargeBack.AsEnumerable.ToList.ForEach(Sub(row) row(&quot;SAP Reference&quot;) = If(dt_AgingReport.AsEnumerable.Any(Function(X) System.Text.RegularExpressions.Regex.Match(X(&quot;Text&quot;).ToString,&quot;\d+&quot;).ToString.Equals(row(&quot;Ticket #&quot;).tostring.replace(&quot;'&quot;,&quot;&quot;))),dt_AgingReport.AsEnumerable.Where(Function(X) System.Text.RegularExpressions.Regex.Match(X(&quot;Text&quot;).ToString,&quot;\d+&quot;).ToString.Equals(row(&quot;Ticket #&quot;).tostring.replace(&quot;'&quot;,&quot;&quot;)))(0)(&quot;Document Number&quot;).tostring,&quot;&quot;))&#xA;Catch e As Exception&#xA;&#x9;Console.WriteLine(e.Message+&quot; at &quot;+e.Source)&#xA;End Try&#xA;" DisplayName="Invoke Code - currency conversion and SAP reference" sap:VirtualizedContainerService.HintSize="496,165" sap2010:WorkflowViewState.IdRef="InvokeCode_8">
+              <ui:InvokeCode.Arguments>
+                <InArgument x:TypeArguments="sd:DataTable" x:Key="dt_BKR">[dt_BKR]</InArgument>
+                <InOutArgument x:TypeArguments="sd:DataTable" x:Key="dt_ChargeBack">[ChargebackDT]</InOutArgument>
+                <InArgument x:TypeArguments="sd:DataTable" x:Key="dt_AgingReport">[dt_AgingReport]</InArgument>
+              </ui:InvokeCode.Arguments>
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+            </ui:InvokeCode>
+            <If Condition="[in_TransactionItem(&quot;Bank&quot;).ToString.equals(&quot;Billdesk&quot;)]" DisplayName="If  - Billdesk" sap:VirtualizedContainerService.HintSize="496,262" sap2010:WorkflowViewState.IdRef="If_11">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <If.Then>
+                <Sequence sap:VirtualizedContainerService.HintSize="376,204" sap2010:WorkflowViewState.IdRef="Sequence_26">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:WriteRange StartingCell="{x:Null}" AddHeaders="True" DataTable="[dt_BillDeskWorldPay]" DisplayName="Write Range Workbook - Billdesk" sap:VirtualizedContainerService.HintSize="334,116" sap2010:WorkflowViewState.IdRef="WriteRange_2" SheetName="Sheet1" WorkbookPath="[Path.Combine(in_Config(&quot;ProcessPath&quot;).ToString,in_Config(&quot;ChargebackReport_FolderPath&quot;).ToString,in_ProcessDate.ToString(&quot;yyyy-MM-dd&quot;),in_Config(&quot;BilldeskFileName&quot;).ToString.Replace(&quot;yyyy-MM-dd&quot;,in_ProcessDate.ToString(&quot;yyyy-MM-dd&quot;)))]">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsPinned">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:WriteRange>
+                </Sequence>
+              </If.Then>
+              <If.Else>
+                <Sequence sap:VirtualizedContainerService.HintSize="300,80" sap2010:WorkflowViewState.IdRef="Sequence_25">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </Sequence>
+              </If.Else>
+            </If>
+          </Sequence>
+        </Sequence>
+      </If.Then>
+      <If.Else>
+        <Sequence sap:VirtualizedContainerService.HintSize="300,80" sap2010:WorkflowViewState.IdRef="Sequence_23">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </Sequence>
+      </If.Else>
+    </If>
+    <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="-Validate tickets and upload them to queue-" DisplayName="Invoke Chargeback_AddToQueue workflow" sap:VirtualizedContainerService.HintSize="450,144" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Modules\DataTable\Chargeback_AddToQueue.xaml">
+      <ui:InvokeWorkflowFile.Arguments>
+        <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+        <InArgument x:TypeArguments="sd:DataTable" x:Key="io_DataTable">[ChargebackDT]</InArgument>
+        <InArgument x:TypeArguments="sd:DataRow" x:Key="in_TransactionItem">[in_TransactionItem]</InArgument>
+      </ui:InvokeWorkflowFile.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeWorkflowFile>
+    <ui:MergeDataTable sap2010:Annotation.AnnotationText="Merge modified chargeback DT to main DataTable" Destination="[io_ChargebackData]" DisplayName="Merge Data Table - To chargeback DT" sap:VirtualizedContainerService.HintSize="450,164" sap2010:WorkflowViewState.IdRef="MergeDataTable_1" MissingSchemaAction="Add" Source="[ChargebackDT]">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:MergeDataTable>
+    <n:LE_Log Result="{x:Null}" DisplayName="Log - Data merged" sap:VirtualizedContainerService.HintSize="450,52" sap2010:WorkflowViewState.IdRef="LE_Log_5" LogLevel="Info" LogMessage="Chargeback report merged with main table" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+    <Assign DisplayName="Assign - Status" sap:VirtualizedContainerService.HintSize="450,82" sap2010:WorkflowViewState.IdRef="Assign_3">
+      <Assign.To>
+        <OutArgument x:TypeArguments="x:Boolean">[out_Consolidated]</OutArgument>
+      </Assign.To>
+      <Assign.Value>
+        <InArgument x:TypeArguments="x:Boolean">True</InArgument>
+      </Assign.Value>
+    </Assign>
+  </Sequence>
+</Activity>

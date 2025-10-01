@@ -1,0 +1,97 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Exception Mail</title>
+    <style>
+      body {
+        background-color: #f6f6f6;
+        font-family: Arial;
+        line-height: 1.6;
+        margin: 0;
+        padding: 0;
+        font-size: 14px;
+      }
+
+      .content {
+        padding: 20px;
+      }
+
+      a:link {
+        text-decoration: none;
+        color: rgb(10, 51, 233);
+      }
+
+      a:hover {
+        text-decoration: underline;
+        color: rgb(5, 2, 151);
+      }
+
+      .exception {
+	color: #e82517;
+	font-size: 13px;
+	Padding-Left: 25px;
+
+      }
+      
+      .matter {
+        line-height: 1.6;
+      }
+
+      .time p{
+	margin: 0;
+	padding: 0;
+      }
+
+      .time{
+	padding: 5px 0px 5px 0px;
+	margin: 15px 0px 25px 0px;
+      }
+
+      .process{
+	display : inline-block;
+	width: 120px;
+      }
+
+      .warning {
+        font-size: 12px;
+        background-color: #e5ff00;
+        color: #000000;
+        padding: 2px;
+        border-radius: 2px;
+      }
+
+      @media all and (max-width: 599px) {
+        .container {
+          width: 90%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="content">
+        <p>Dear Team,</p>
+
+        <p><span class="warning">This mail is from Digital BOT</span></p>
+
+        <p class="matter">
+	  Exception occured while running <strong>Chargeback Documentation Automation - Dispatcher</strong> process. Find the exception details below.<br />
+          
+	  <ul class="exception" style="line-height:25px">{exception}</ul>
+	  
+        </p>
+
+	<div class="time">
+		<p><span class="process">Process Start Time</span> : {0}</p>
+		<p><span class="process">Process End Time</span> : {1}</p>
+	</div>
+
+        <pre
+          style="font-size: 10pt; font-family: Arial"
+        >Thanks,<div style="color:#BD8B13;">Digital RPA BOT</div><div style="font-style:italic;">**To report an issue please send an email to <a href = "mailto:askRPAsupport@etihad.ae"; style="font-style: normal;">askRPAsupport@etihad.ae</a></div></pre>
+      </div>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,1165 @@
+<Activity mc:Ignorable="sap sap2010" x:Class="Chargeback_ReportDownload_Paypal" xmlns="http://schemas.microsoft.com/netfx/2009/xaml/activities" xmlns:mc="http://schemas.openxmlformats.org/markup-compatibility/2006" xmlns:n="clr-namespace:NovigoLibrary;assembly=NovigoLibrary" xmlns:s="clr-namespace:System;assembly=System.Private.CoreLib" xmlns:sap="http://schemas.microsoft.com/netfx/2009/xaml/activities/presentation" xmlns:sap2010="http://schemas.microsoft.com/netfx/2010/xaml/activities/presentation" xmlns:scg="clr-namespace:System.Collections.Generic;assembly=System.Private.CoreLib" xmlns:sd="clr-namespace:System.Data;assembly=System.Data.Common" xmlns:si="clr-namespace:System.IO;assembly=System.Private.CoreLib" xmlns:ss="clr-namespace:System.Security;assembly=System.Private.CoreLib" xmlns:ui="http://schemas.uipath.com/workflow/activities" xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml">
+  <x:Members>
+    <x:Property Name="in_Config" Type="InArgument(scg:Dictionary(x:String, x:Object))" />
+    <x:Property Name="in_ProcessDate" Type="InArgument(s:DateTime)" />
+    <x:Property Name="in_TransactionItem" Type="InArgument(sd:DataRow)" />
+    <x:Property Name="out_ReportInfo" Type="OutArgument(si:FileInfo)" />
+  </x:Members>
+  <VisualBasic.Settings>
+    <x:Null />
+  </VisualBasic.Settings>
+  <sap:VirtualizedContainerService.HintSize>960,515</sap:VirtualizedContainerService.HintSize>
+  <sap2010:WorkflowViewState.IdRef>Chargeback_ReportDownload_Paypal_1</sap2010:WorkflowViewState.IdRef>
+  <TextExpression.NamespacesForImplementation>
+    <scg:List x:TypeArguments="x:String" Capacity="58">
+      <x:String>Microsoft.VisualBasic</x:String>
+      <x:String>Microsoft.VisualBasic.Activities</x:String>
+      <x:String>NovigoLibrary</x:String>
+      <x:String>System</x:String>
+      <x:String>System.Activities</x:String>
+      <x:String>System.Activities.Expressions</x:String>
+      <x:String>System.Activities.Statements</x:String>
+      <x:String>System.Activities.Validation</x:String>
+      <x:String>System.Activities.XamlIntegration</x:String>
+      <x:String>System.Collections</x:String>
+      <x:String>System.Collections.Generic</x:String>
+      <x:String>System.Collections.ObjectModel</x:String>
+      <x:String>System.Data</x:String>
+      <x:String>System.Diagnostics</x:String>
+      <x:String>System.Drawing</x:String>
+      <x:String>System.IO</x:String>
+      <x:String>System.Linq</x:String>
+      <x:String>System.Net.Mail</x:String>
+      <x:String>System.Reflection</x:String>
+      <x:String>System.Runtime.InteropServices</x:String>
+      <x:String>System.Runtime.Serialization</x:String>
+      <x:String>System.Security</x:String>
+      <x:String>System.Windows.Markup</x:String>
+      <x:String>System.Xml</x:String>
+      <x:String>System.Xml.Linq</x:String>
+      <x:String>UiPath.Core</x:String>
+      <x:String>UiPath.Core.Activities</x:String>
+      <x:String>UiPath.UIAutomationNext.Enums</x:String>
+      <x:String>GlobalVariablesNamespace</x:String>
+      <x:String>GlobalConstantsNamespace</x:String>
+    </scg:List>
+  </TextExpression.NamespacesForImplementation>
+  <TextExpression.ReferencesForImplementation>
+    <scg:List x:TypeArguments="AssemblyReference" Capacity="60">
+      <AssemblyReference>Microsoft.Bcl.AsyncInterfaces</AssemblyReference>
+      <AssemblyReference>Microsoft.VisualBasic</AssemblyReference>
+      <AssemblyReference>mscorlib</AssemblyReference>
+      <AssemblyReference>NovigoLibrary</AssemblyReference>
+      <AssemblyReference>PresentationCore</AssemblyReference>
+      <AssemblyReference>PresentationFramework</AssemblyReference>
+      <AssemblyReference>System</AssemblyReference>
+      <AssemblyReference>System.Activities</AssemblyReference>
+      <AssemblyReference>System.Collections</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.Composition</AssemblyReference>
+      <AssemblyReference>System.ComponentModel.TypeConverter</AssemblyReference>
+      <AssemblyReference>System.Core</AssemblyReference>
+      <AssemblyReference>System.Data</AssemblyReference>
+      <AssemblyReference>System.Data.Common</AssemblyReference>
+      <AssemblyReference>System.Data.DataSetExtensions</AssemblyReference>
+      <AssemblyReference>System.Drawing</AssemblyReference>
+      <AssemblyReference>System.Linq</AssemblyReference>
+      <AssemblyReference>System.Memory</AssemblyReference>
+      <AssemblyReference>System.ObjectModel</AssemblyReference>
+      <AssemblyReference>System.Private.CoreLib</AssemblyReference>
+      <AssemblyReference>System.Reflection.Metadata</AssemblyReference>
+      <AssemblyReference>System.Runtime.Serialization</AssemblyReference>
+      <AssemblyReference>System.ServiceModel</AssemblyReference>
+      <AssemblyReference>System.ValueTuple</AssemblyReference>
+      <AssemblyReference>System.Xaml</AssemblyReference>
+      <AssemblyReference>System.Xml</AssemblyReference>
+      <AssemblyReference>System.Xml.Linq</AssemblyReference>
+      <AssemblyReference>UiPath.Excel</AssemblyReference>
+      <AssemblyReference>UiPath.OCR.Activities.Design</AssemblyReference>
+      <AssemblyReference>UiPath.Platform</AssemblyReference>
+      <AssemblyReference>UiPath.System.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UiAutomation.Activities</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationCore</AssemblyReference>
+      <AssemblyReference>UiPath.UIAutomationNext</AssemblyReference>
+      <AssemblyReference>UiPath.Workflow</AssemblyReference>
+      <AssemblyReference>WindowsBase</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.Watcher</AssemblyReference>
+      <AssemblyReference>System.IO.Packaging</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.AccessControl</AssemblyReference>
+      <AssemblyReference>System.IO.FileSystem.DriveInfo</AssemblyReference>
+      <AssemblyReference>NPOI</AssemblyReference>
+      <AssemblyReference>UiPath.Excel.Activities.Design</AssemblyReference>
+      <AssemblyReference>System.Memory.Data</AssemblyReference>
+      <AssemblyReference>System.Console</AssemblyReference>
+      <AssemblyReference>System.Configuration.ConfigurationManager</AssemblyReference>
+      <AssemblyReference>System.Security.Permissions</AssemblyReference>
+      <AssemblyReference>System.ComponentModel</AssemblyReference>
+      <AssemblyReference>System.Private.Uri</AssemblyReference>
+    </scg:List>
+  </TextExpression.ReferencesForImplementation>
+  <sap:WorkflowViewStateService.ViewState>
+    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+      <x:Boolean x:Key="ShouldCollapseAll">True</x:Boolean>
+      <x:Boolean x:Key="ShouldExpandAll">False</x:Boolean>
+    </scg:Dictionary>
+  </sap:WorkflowViewStateService.ViewState>
+  <Sequence sap2010:Annotation.AnnotationText="Workflow to download report from paypal portal and modify the report according to the requirements" DisplayName="Chargeback_ReportDownload_Paypal" sap:VirtualizedContainerService.HintSize="450,123" sap2010:WorkflowViewState.IdRef="Sequence_1">
+    <Sequence.Variables>
+      <Variable x:TypeArguments="si:FileInfo" Name="DownloadFileInfo" />
+    </Sequence.Variables>
+    <sap:WorkflowViewStateService.ViewState>
+      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+      </scg:Dictionary>
+    </sap:WorkflowViewStateService.ViewState>
+    <TryCatch sap2010:Annotation.AnnotationText="-Download Paypal report-" DisplayName="Try Catch - Paypal Report download" sap:VirtualizedContainerService.HintSize="688,3762" sap2010:WorkflowViewState.IdRef="TryCatch_1">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <TryCatch.Try>
+        <Sequence sap2010:Annotation.AnnotationText="Login to paypal portal and download chargeback report. DownloadDate = Processdate -1 " DisplayName="Root - Report Login" sap:VirtualizedContainerService.HintSize="650,3481" sap2010:WorkflowViewState.IdRef="Sequence_2">
+          <Sequence.Variables>
+            <Variable x:TypeArguments="ss:SecureString" Name="Password" />
+            <Variable x:TypeArguments="x:String" Name="Username" />
+            <Variable x:TypeArguments="ui:Browser" Name="PaypalBrowser" />
+          </Sequence.Variables>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ui:GetRobotCredential TimeoutMS="{x:Null}" AssetName="[in_Config(&quot;Paypal_Credentials&quot;).ToString]" CacheStrategy="None" DisplayName="Get Credential - Paypal credentials" sap:VirtualizedContainerService.HintSize="588,52" sap2010:WorkflowViewState.IdRef="GetRobotCredential_1" Password="[Password]" Username="[Username]">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:GetRobotCredential>
+          <n:LE_Log Result="{x:Null}" DisplayName="Log - Credentials read" sap:VirtualizedContainerService.HintSize="588,192" sap2010:WorkflowViewState.IdRef="LE_Log_3" LogLevel="Info" LogMessage="Credentials read succefully" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+          <ui:OpenBrowser AutomaticallyDownloadWebDriver="{x:Null}" CommunicationMethod="{x:Null}" Hidden="{x:Null}" sap2010:Annotation.AnnotationText="-Open Paypal URL-" BrowserType="Chrome" DisplayName="Open Browser - Paypal URl" sap:VirtualizedContainerService.HintSize="588,83" sap2010:WorkflowViewState.IdRef="OpenBrowser_1" NewSession="True" Private="False" UiBrowser="[PaypalBrowser]" Url="[in_Config(&quot;Paypal_URL&quot;).ToString]">
+            <ui:OpenBrowser.Body>
+              <ActivityAction x:TypeArguments="x:Object">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
+                </ActivityAction.Argument>
+                <Sequence DisplayName="Do - Open URL" sap:VirtualizedContainerService.HintSize="200,66" sap2010:WorkflowViewState.IdRef="Sequence_5">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:MaximizeWindow Window="{x:Null}" DisplayName="Maximize Window - Paypal" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="MaximizeWindow_1" />
+                </Sequence>
+              </ActivityAction>
+            </ui:OpenBrowser.Body>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:OpenBrowser>
+          <n:LE_Log Result="{x:Null}" DisplayName="Log - URL opened" sap:VirtualizedContainerService.HintSize="588,192" sap2010:WorkflowViewState.IdRef="LE_Log_4" LogLevel="Info" LogMessage="Paypal URL opened" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+          <ui:BrowserScope SearchScope="{x:Null}" Selector="{x:Null}" sap2010:Annotation.AnnotationText="-Paypal Portal-" Browser="[PaypalBrowser]" BrowserType="Chrome" DisplayName="Attach Browser - Paypal Portal" sap:VirtualizedContainerService.HintSize="588,2660" sap2010:WorkflowViewState.IdRef="BrowserScope_1" TimeoutMS="[Convert.ToInt32(in_Config(&quot;Timeout_long&quot;).ToString) * 2]" UiBrowser="[PaypalBrowser]">
+            <ui:BrowserScope.Body>
+              <ActivityAction x:TypeArguments="x:Object">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
+                </ActivityAction.Argument>
+                <Sequence sap2010:Annotation.AnnotationText="-Login to Paypal and download report-" DisplayName="Do - Login" sap:VirtualizedContainerService.HintSize="554,2520" sap2010:WorkflowViewState.IdRef="Sequence_24">
+                  <Sequence.Variables>
+                    <Variable x:TypeArguments="x:Boolean" Name="isPageLoaded" />
+                    <Variable x:TypeArguments="x:Boolean" Name="isLoginSuccess" />
+                    <Variable x:TypeArguments="x:Boolean" Name="isDisputesExists" />
+                    <Variable x:TypeArguments="x:String" Name="FileName" />
+                    <Variable x:TypeArguments="s:DateTime" Name="DownloadDate" />
+                    <Variable x:TypeArguments="x:String" Name="DisputeDate" />
+                    <Variable x:TypeArguments="x:String" Name="DownloadDateinString" />
+                    <Variable x:TypeArguments="x:Boolean" Name="isReportsPage" />
+                  </Sequence.Variables>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:RetryScope sap2010:Annotation.AnnotationText="-Wait for URL load-" ContinueOnError="True" DisplayName="Retry Scope - Wait for load" sap:VirtualizedContainerService.HintSize="492,83" sap2010:WorkflowViewState.IdRef="RetryScope_1" NumberOfRetries="[Cint(in_Config(&quot;RetryNumber_Long&quot;).ToString)]" RetryInterval="[TimeSpan.FromMilliseconds(Convert.ToDouble(in_Config(&quot;RetryInterval_Medium&quot;).ToString))]">
+                    <ui:RetryScope.ActivityBody>
+                      <ActivityAction>
+                        <n:LE_Log Result="{x:Null}" DisplayName="Log - Wait to load" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="LE_Log_6" LogLevel="Info" LogMessage="Waiting for URL to load" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+                      </ActivityAction>
+                    </ui:RetryScope.ActivityBody>
+                    <ui:RetryScope.Condition>
+                      <ActivityFunc x:TypeArguments="x:Boolean">
+                        <ui:UiElementExists DisplayName="Element Exists - User ID" Exists="[isPageLoaded]" sap:VirtualizedContainerService.HintSize="200,51" sap2010:WorkflowViewState.IdRef="UiElementExists_2">
+                          <ui:UiElementExists.Target>
+                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="35445bbe-1cf9-46f4-a784-b909b10efc30" InformativeScreenshot="c2b89ddf41ea45ad69b3673b38b851f5" Selector="&lt;webctrl tag='INPUT' type='email' omit:aaname='*Email or mobile number*' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;Timeout_Medium&quot;).ToString)]" WaitForReady="COMPLETE" />
+                          </ui:UiElementExists.Target>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:UiElementExists>
+                      </ActivityFunc>
+                    </ui:RetryScope.Condition>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:RetryScope>
+                  <If sap2010:Annotation.AnnotationText="If page loaded login to portal" Condition="[isPageLoaded]" DisplayName="If - page loaded" sap:VirtualizedContainerService.HintSize="492,83" sap2010:WorkflowViewState.IdRef="If_2">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <If.Then>
+                      <Sequence sap2010:Annotation.AnnotationText="If URL loaded enter credentials and login to portal" DisplayName="Login to portal" sap:VirtualizedContainerService.HintSize="200,108" sap2010:WorkflowViewState.IdRef="Sequence_7">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <n:LE_Log Result="{x:Null}" DisplayName="Log - Login" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="LE_Log_7" LogLevel="Info" LogMessage="Enter the credentials and Login" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+                        <ui:TypeInto DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" AlterIfDisabled="True" ClickBeforeTyping="True" DelayBefore="[Convert.ToInt32(in_Config(&quot;DelayMinimum&quot;).ToString)]" DisplayName="Type Into - User ID" EmptyField="True" sap:VirtualizedContainerService.HintSize="200,51" sap2010:WorkflowViewState.IdRef="TypeInto_1" Text="[Username]">
+                          <ui:TypeInto.Target>
+                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d5857e92-ad2d-44dd-b145-32d7e91a723b" InformativeScreenshot="b6d1c346dde33f3808bd384e66b445e8" Selector="&lt;webctrl tag='INPUT' type='email' omit:aaname='*Email or mobile number*' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;Timeout_Medium&quot;).ToString)]" WaitForReady="COMPLETE" />
+                          </ui:TypeInto.Target>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:TypeInto>
+                        <ui:TypeSecureText DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" AlterIfDisabled="True" ClickBeforeTyping="True" DelayBefore="[Convert.ToInt32(in_Config(&quot;DelayMinimum&quot;).ToString)]" DisplayName="Type Secure - Password" EmptyField="True" sap:VirtualizedContainerService.HintSize="200,51" sap2010:WorkflowViewState.IdRef="TypeSecureText_1" SecureText="[Password]">
+                          <ui:TypeSecureText.Target>
+                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="e17a8302-a0d0-4695-8eb1-b9ad425de8b5" InformativeScreenshot="e9f4776fdfb2e5df1f66372c2dc29e69" Selector="&lt;webctrl tag='INPUT' type='password' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;Timeout_Medium&quot;).ToString)]" WaitForReady="COMPLETE" />
+                          </ui:TypeSecureText.Target>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:TypeSecureText>
+                        <ui:Click DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DelayBefore="[Convert.ToInt32(in_Config(&quot;DelayMinimum&quot;).ToString)]" DisplayName="Click  - Login" sap:VirtualizedContainerService.HintSize="200,51" sap2010:WorkflowViewState.IdRef="Click_2" KeyModifiers="None" MouseButton="BTN_LEFT">
+                          <ui:Click.CursorPosition>
+                            <ui:CursorPosition Position="Center">
+                              <ui:CursorPosition.OffsetX>
+                                <InArgument x:TypeArguments="x:Int32" />
+                              </ui:CursorPosition.OffsetX>
+                              <ui:CursorPosition.OffsetY>
+                                <InArgument x:TypeArguments="x:Int32" />
+                              </ui:CursorPosition.OffsetY>
+                            </ui:CursorPosition>
+                          </ui:Click.CursorPosition>
+                          <ui:Click.Target>
+                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="93c2c771-68af-41e8-b8af-f78ef701f7f5" InformativeScreenshot="753492cf91fcede97abff6f0f6054efe" Selector="&lt;webctrl tag='BUTTON' type='submit' id='btnLogin' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;Timeout_Medium&quot;).ToString)]" WaitForReady="COMPLETE" />
+                          </ui:Click.Target>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:Click>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence sap2010:Annotation.AnnotationText="If URL failed to then throw the exception" DisplayName="Not Loaded" sap:VirtualizedContainerService.HintSize="200,108" sap2010:WorkflowViewState.IdRef="Sequence_8">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <n:LE_Log Result="{x:Null}" DisplayName="Log - URL failed to load" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="LE_Log_8" LogLevel="Error" LogMessage="Paypal URL failed to load" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+                        <Throw DisplayName="Throw - URL failed to load" Exception="[new Exception(&quot;Paypal URL failed to load&quot;)]" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Throw_1" />
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                  <ui:RetryScope sap2010:Annotation.AnnotationText="Waiting for login" ContinueOnError="True" DisplayName="Retry Scope - Wait for Login" sap:VirtualizedContainerService.HintSize="492,83" sap2010:WorkflowViewState.IdRef="RetryScope_2" NumberOfRetries="[Cint(in_Config(&quot;RetryNumber_Medium&quot;).ToString)]" RetryInterval="[TimeSpan.FromMilliseconds(Convert.ToDouble(in_Config(&quot;RetryInterval_Small&quot;).ToString))]">
+                    <ui:RetryScope.ActivityBody>
+                      <ActivityAction>
+                        <n:LE_Log Result="{x:Null}" DisplayName="Log - Waiting to login" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="LE_Log_9" LogLevel="Info" LogMessage="Waiting for paypal login" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+                      </ActivityAction>
+                    </ui:RetryScope.ActivityBody>
+                    <ui:RetryScope.Condition>
+                      <ActivityFunc x:TypeArguments="x:Boolean">
+                        <ui:UiElementExists DisplayName="Element Exist - Reports" Exists="[isLoginSuccess]" sap:VirtualizedContainerService.HintSize="334,106" sap2010:WorkflowViewState.IdRef="UiElementExists_3">
+                          <ui:UiElementExists.Target>
+                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="e21b0b21-7ade-484f-b427-b4759196bcb3" InformativeScreenshot="b32d58fc714c5adda971f1aa6feca2de" Selector="&lt;webctrl aaname='*Reports*' tag='A' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;Timeout_Medium&quot;).ToString)]" WaitForReady="COMPLETE" />
+                          </ui:UiElementExists.Target>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:UiElementExists>
+                      </ActivityFunc>
+                    </ui:RetryScope.Condition>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:RetryScope>
+                  <If sap2010:Annotation.AnnotationText="Check if login status was success or not" Condition="[isLoginSuccess]" DisplayName="If - Check login status" sap:VirtualizedContainerService.HintSize="492,94" sap2010:WorkflowViewState.IdRef="If_3">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <If.Then>
+                      <Sequence sap2010:Annotation.AnnotationText="If Login was success, then click on Reports" DisplayName="Login success" sap:VirtualizedContainerService.HintSize="242,247" sap2010:WorkflowViewState.IdRef="Sequence_9">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <n:LE_Log Result="{x:Null}" DisplayName="Log - Login success" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="LE_Log_10" LogLevel="Info" LogMessage="Paypal login is success" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+                        <ui:Click DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DelayBefore="[Convert.ToInt32(in_Config(&quot;DelayMinimum&quot;).ToString)]" DisplayName="Click - Reports" sap:VirtualizedContainerService.HintSize="200,51" sap2010:WorkflowViewState.IdRef="Click_19" KeyModifiers="None" MouseButton="BTN_LEFT">
+                          <ui:Click.CursorPosition>
+                            <ui:CursorPosition Position="Center">
+                              <ui:CursorPosition.OffsetX>
+                                <InArgument x:TypeArguments="x:Int32" />
+                              </ui:CursorPosition.OffsetX>
+                              <ui:CursorPosition.OffsetY>
+                                <InArgument x:TypeArguments="x:Int32" />
+                              </ui:CursorPosition.OffsetY>
+                            </ui:CursorPosition>
+                          </ui:Click.CursorPosition>
+                          <ui:Click.Target>
+                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="5c0f0b20-6340-4d02-a27c-8c2b05c3b208" InformativeScreenshot="aa6e27e9dcd7670e83472cd08710dfd8" Selector="&lt;webctrl aaname='*Reports*' tag='A' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;Timeout_Medium&quot;).ToString)]" WaitForReady="COMPLETE" />
+                          </ui:Click.Target>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:Click>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence sap2010:Annotation.AnnotationText="If Login failed throw exception" DisplayName="Login Failed" sap:VirtualizedContainerService.HintSize="242,207" sap2010:WorkflowViewState.IdRef="Sequence_10">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <n:LE_Log Result="{x:Null}" DisplayName="Log - Login failed" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="LE_Log_11" LogLevel="Warn" LogMessage="Paypal Login failed, Check if captcha or OTP request occured" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+                        <Throw DisplayName="Throw - Login Failed" Exception="[new BusinessRuleException(&quot;Login failed&quot;)]" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Throw_2" />
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                  <ui:RetryScope sap2010:Annotation.AnnotationText="Wait for the report page to load" ContinueOnError="True" DisplayName="Retry Scope - Wait Report page" sap:VirtualizedContainerService.HintSize="492,94" sap2010:WorkflowViewState.IdRef="RetryScope_3" NumberOfRetries="[Cint(in_Config(&quot;RetryNumber_Medium&quot;).ToString)]" RetryInterval="[TimeSpan.FromMilliseconds(Convert.ToDouble(in_Config(&quot;RetryInterval_Small&quot;).ToString))]">
+                    <ui:RetryScope.ActivityBody>
+                      <ActivityAction>
+                        <n:LE_Log Result="{x:Null}" DisplayName="Log - Wait for report page" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="LE_Log_35" LogLevel="Info" LogMessage="Waiting for report page to load" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+                      </ActivityAction>
+                    </ui:RetryScope.ActivityBody>
+                    <ui:RetryScope.Condition>
+                      <ActivityFunc x:TypeArguments="x:Boolean">
+                        <ui:UiElementExists DisplayName="Element Exist - Disputes &amp;chargeback" Exists="[isReportsPage]" sap:VirtualizedContainerService.HintSize="200,51" sap2010:WorkflowViewState.IdRef="UiElementExists_7">
+                          <ui:UiElementExists.Target>
+                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="e21b0b21-7ade-484f-b427-b4759196bcb3" InformativeScreenshot="b32d58fc714c5adda971f1aa6feca2de" Selector="&lt;webctrl tag='A' aaname='*Disputes and chargebacks*' id='*leftnav*' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;Timeout_Medium&quot;).ToString)]" WaitForReady="COMPLETE" />
+                          </ui:UiElementExists.Target>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:UiElementExists>
+                      </ActivityFunc>
+                    </ui:RetryScope.Condition>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:RetryScope>
+                  <If sap2010:Annotation.AnnotationText="Check report page status" Condition="[isReportsPage]" DisplayName="If - Check report" sap:VirtualizedContainerService.HintSize="492,83" sap2010:WorkflowViewState.IdRef="If_10">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <If.Then>
+                      <n:LE_Log Result="{x:Null}" DisplayName="Log - Report page loaded" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="LE_Log_36" LogLevel="Info" LogMessage="Report page loaded" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+                    </If.Then>
+                    <If.Else>
+                      <Sequence sap2010:Annotation.AnnotationText="if report page failed to load throw exception" DisplayName="Failed to load report" sap:VirtualizedContainerService.HintSize="200,108" sap2010:WorkflowViewState.IdRef="Sequence_36">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <n:LE_Log Result="{x:Null}" DisplayName="Log - report page failed" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="LE_Log_37" LogLevel="Warn" LogMessage="Report page failed to load" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+                        <Throw DisplayName="Throw - report page failed" Exception="[new BusinessRuleException(&quot;Report page failed to load&quot;)]" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Throw_7" />
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                  <ui:RetryScope sap2010:Annotation.AnnotationText="Wait for the daily report option to load. Click until daily report is loaded" ContinueOnError="True" DisplayName="Retry Scope - Wait for daily report" sap:VirtualizedContainerService.HintSize="492,498" sap2010:WorkflowViewState.IdRef="RetryScope_4" NumberOfRetries="[Cint(in_Config(&quot;RetryNumber_Medium&quot;).ToString)]" RetryInterval="[TimeSpan.FromMilliseconds(Convert.ToDouble(in_Config(&quot;RetryInterval_Small&quot;).ToString))]">
+                    <ui:RetryScope.ActivityBody>
+                      <ActivityAction>
+                        <Sequence DisplayName="Daily report option" sap:VirtualizedContainerService.HintSize="450,255" sap2010:WorkflowViewState.IdRef="Sequence_37">
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                          <n:LE_Log Result="{x:Null}" DisplayName="Log - Wait for daily report" sap:VirtualizedContainerService.HintSize="388,52" sap2010:WorkflowViewState.IdRef="LE_Log_38" LogLevel="Info" LogMessage="Wait for daily report option to load" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+                          <ui:Click DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DelayBefore="[Convert.ToInt32(in_Config(&quot;DelayMinimum&quot;).ToString)]" DisplayName="Click - Disputes &amp; chargeback" sap:VirtualizedContainerService.HintSize="388,52" sap2010:WorkflowViewState.IdRef="Click_20" KeyModifiers="None" MouseButton="BTN_LEFT">
+                            <ui:Click.CursorPosition>
+                              <ui:CursorPosition Position="Center">
+                                <ui:CursorPosition.OffsetX>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:CursorPosition.OffsetX>
+                                <ui:CursorPosition.OffsetY>
+                                  <InArgument x:TypeArguments="x:Int32" />
+                                </ui:CursorPosition.OffsetY>
+                              </ui:CursorPosition>
+                            </ui:Click.CursorPosition>
+                            <ui:Click.Target>
+                              <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="5c0f0b20-6340-4d02-a27c-8c2b05c3b208" InformativeScreenshot="aa6e27e9dcd7670e83472cd08710dfd8" Selector="&lt;webctrl tag='A' aaname='*Disputes and chargebacks*' id='*leftnav*' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;Timeout_Medium&quot;).ToString)]" WaitForReady="COMPLETE" />
+                            </ui:Click.Target>
+                            <sap:WorkflowViewStateService.ViewState>
+                              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              </scg:Dictionary>
+                            </sap:WorkflowViewStateService.ViewState>
+                          </ui:Click>
+                        </Sequence>
+                      </ActivityAction>
+                    </ui:RetryScope.ActivityBody>
+                    <ui:RetryScope.Condition>
+                      <ActivityFunc x:TypeArguments="x:Boolean">
+                        <ui:UiElementExists DisplayName="Element Exist - Daily reports" Exists="[isReportsPage]" sap:VirtualizedContainerService.HintSize="200,52" sap2010:WorkflowViewState.IdRef="UiElementExists_8">
+                          <ui:UiElementExists.Target>
+                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="e21b0b21-7ade-484f-b427-b4759196bcb3" InformativeScreenshot="b32d58fc714c5adda971f1aa6feca2de" Selector="&lt;webctrl tag='A' aaname='*Daily report*' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;Timeout_Medium&quot;).ToString)]" WaitForReady="COMPLETE" />
+                          </ui:UiElementExists.Target>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:UiElementExists>
+                      </ActivityFunc>
+                    </ui:RetryScope.Condition>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:RetryScope>
+                  <ui:Click DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DelayBefore="[Convert.ToInt32(in_Config(&quot;DelayMinimum&quot;).ToString)]" DisplayName="Click - Daily report" sap:VirtualizedContainerService.HintSize="492,52" sap2010:WorkflowViewState.IdRef="Click_21" KeyModifiers="None" MouseButton="BTN_LEFT">
+                    <ui:Click.CursorPosition>
+                      <ui:CursorPosition Position="Center">
+                        <ui:CursorPosition.OffsetX>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:CursorPosition.OffsetX>
+                        <ui:CursorPosition.OffsetY>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:CursorPosition.OffsetY>
+                      </ui:CursorPosition>
+                    </ui:Click.CursorPosition>
+                    <ui:Click.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="5c0f0b20-6340-4d02-a27c-8c2b05c3b208" InformativeScreenshot="aa6e27e9dcd7670e83472cd08710dfd8" Selector="&lt;webctrl tag='A' aaname='*Daily report*' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;Timeout_Medium&quot;).ToString)]" WaitForReady="COMPLETE" />
+                    </ui:Click.Target>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:Click>
+                  <Sequence sap2010:Annotation.AnnotationText="Get report download date and Dispute date&#xA;Get from config" DisplayName="Assign Dates" sap:VirtualizedContainerService.HintSize="492,123" sap2010:WorkflowViewState.IdRef="Sequence_25">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <Assign DisplayName="Assign - Download Date" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_5">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="s:DateTime">[DownloadDate]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="s:DateTime">[in_ProcessDate.AddDays(Convert.ToInt32(in_Config("PaypalDownloadDay").ToString.Trim))]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <Assign DisplayName="Assign - DisputeDate" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_6">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[DisputeDate]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[DownloadDate.AddDays(-1).ToString("dd MMM")]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <Assign DisplayName="Assign - Download date in string" sap:VirtualizedContainerService.HintSize="262,60" sap2010:WorkflowViewState.IdRef="Assign_7">
+                      <Assign.To>
+                        <OutArgument x:TypeArguments="x:String">[DownloadDateinString]</OutArgument>
+                      </Assign.To>
+                      <Assign.Value>
+                        <InArgument x:TypeArguments="x:String">[in_ProcessDate.AddDays(Convert.ToInt32(in_Config("PaypalDownloadDay").ToString.Trim)).ToString("dd MMM yyyy")]</InArgument>
+                      </Assign.Value>
+                    </Assign>
+                    <n:LE_Log Result="{x:Null}" DisplayName="Log - Download date" sap:VirtualizedContainerService.HintSize="262,22" sap2010:WorkflowViewState.IdRef="LE_Log_26" LogLevel="Info" LogMessage="[&quot;Download report for &quot; + DownloadDate.ToShortDateString]" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+                  </Sequence>
+                  <ui:UiElementExists sap2010:Annotation.AnnotationText="-Disputes for the date-" DisplayName="Element Exists - Disputes" Exists="[isDisputesExists]" sap:VirtualizedContainerService.HintSize="492,83" sap2010:WorkflowViewState.IdRef="UiElementExists_5">
+                    <ui:UiElementExists.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="864aebf0-e72d-4951-98e0-19abdb650b94" InformativeScreenshot="c36081ce8c92c3004f73ab5b1f1be780" Selector="&lt;webctrl id='reportsDataTable' tag='TABLE' /&gt;&lt;webctrl tag='B' aaname='*Disputes and chargebacks {{DisputeDate}}*' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;Timeout_Medium&quot;).ToString)]" WaitForReady="COMPLETE" />
+                    </ui:UiElementExists.Target>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:UiElementExists>
+                  <If sap2010:Annotation.AnnotationText="If chargebcak page loaded then download report giving necessary details" Condition="[isDisputesExists]" DisplayName="If - Check Chargeback page" sap:VirtualizedContainerService.HintSize="492,384" sap2010:WorkflowViewState.IdRef="If_5">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <If.Then>
+                      <Sequence sap2010:Annotation.AnnotationText="If disputes found then download report with relavent information" DisplayName="Download Paypal report" sap:VirtualizedContainerService.HintSize="526,588" sap2010:WorkflowViewState.IdRef="Sequence_12">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <n:LE_Log Result="{x:Null}" DisplayName="Log - Dispute available" sap:VirtualizedContainerService.HintSize="484,52" sap2010:WorkflowViewState.IdRef="LE_Log_14" LogLevel="Info" LogMessage="Disputes available download report" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+                        <ui:GetLastDownloadedFile FileResource="{x:Null}" IgnoreFiles="{x:Null}" Timeout="{x:Null}" sap2010:Annotation.AnnotationText="Wait for the Paypal report to get downloaded" DisplayName="Wait for Download - Paypal report" DownloadFolder="[System.IO.Path.Combine(System.Environment.GetFolderPath(System.Environment.SpecialFolder.UserProfile), &quot;Downloads&quot;)]" File="[DownloadFileInfo]" sap:VirtualizedContainerService.HintSize="484,408" sap2010:WorkflowViewState.IdRef="GetLastDownloadedFile_2">
+                          <ui:GetLastDownloadedFile.Body>
+                            <ActivityAction>
+                              <Sequence DisplayName="Click on download" sap:VirtualizedContainerService.HintSize="450,81" sap2010:WorkflowViewState.IdRef="Sequence_38">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ui:Click SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" AlterIfDisabled="True" sap2010:Annotation.AnnotationText="Download option" ClickType="CLICK_SINGLE" DelayBefore="[Convert.ToInt32(in_Config(&quot;DelayMinimum&quot;).ToString)]" DelayMS="[Convert.ToInt32(in_Config(&quot;DelayMedium&quot;).ToString)]" DisplayName="Click -  download" sap:VirtualizedContainerService.HintSize="200,82" sap2010:WorkflowViewState.IdRef="Click_15" KeyModifiers="None" MouseButton="BTN_LEFT">
+                                  <ui:Click.CursorPosition>
+                                    <ui:CursorPosition Position="Center">
+                                      <ui:CursorPosition.OffsetX>
+                                        <InArgument x:TypeArguments="x:Int32" />
+                                      </ui:CursorPosition.OffsetX>
+                                      <ui:CursorPosition.OffsetY>
+                                        <InArgument x:TypeArguments="x:Int32" />
+                                      </ui:CursorPosition.OffsetY>
+                                    </ui:CursorPosition>
+                                  </ui:Click.CursorPosition>
+                                  <ui:Click.Target>
+                                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="a0e02cb3-fbbe-4992-b9c8-6a797c85d4cc" InformativeScreenshot="63236eb19f1d417e8cc990cdb3d8c261" Selector="&lt;webctrl id='reportsDataTable' tag='TABLE' /&gt;&lt;webctrl tag='TD' aaname='*{{DownloadDateinString}}*' /&gt;&lt;nav up='1' /&gt;&lt;webctrl tag='BUTTON' aaname='*Download*' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;Timeout_Medium&quot;).ToString)]" WaitForReady="COMPLETE" />
+                                  </ui:Click.Target>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </ui:Click>
+                              </Sequence>
+                            </ActivityAction>
+                          </ui:GetLastDownloadedFile.Body>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:GetLastDownloadedFile>
+                      </Sequence>
+                    </If.Then>
+                    <If.Else>
+                      <Sequence sap2010:Annotation.AnnotationText="If disputes not found then throw exception" DisplayName="Disputes not found" sap:VirtualizedContainerService.HintSize="300,80" sap2010:WorkflowViewState.IdRef="Sequence_13">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <n:LE_Log Result="{x:Null}" DisplayName="Log - No Disputes" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="LE_Log_17" LogLevel="Warn" LogMessage="[&quot;Disputes not found for &quot; + DisputeDate]" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+                        <Throw DisplayName="Throw - No Disputes" Exception="[new BusinessRuleException(&quot;Disputes not found&quot;)]" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Throw_3" />
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                  <ui:CommentOut DisplayName="Fileleinfo" sap:VirtualizedContainerService.HintSize="492,52" sap2010:WorkflowViewState.IdRef="CommentOut_1">
+                    <ui:CommentOut.Body>
+                      <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="496,315" sap2010:WorkflowViewState.IdRef="Sequence_14">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <Assign DisplayName="Assign - FileName" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_2">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="x:String">[FileName]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="x:String">[Path.Combine(Environment.CurrentDirectory, "Data\Temp", "Paypal_ChargebackReport_" + in_ProcessDate.ToString("yyyy-MM-dd"))]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                        <Assign DisplayName="Assign - FileName" sap:VirtualizedContainerService.HintSize="434,82" sap2010:WorkflowViewState.IdRef="Assign_3">
+                          <Assign.To>
+                            <OutArgument x:TypeArguments="si:FileInfo">[DownloadFileInfo]</OutArgument>
+                          </Assign.To>
+                          <Assign.Value>
+                            <InArgument x:TypeArguments="si:FileInfo">[new FileInfo(FileName.Trim + ".xlsx")]</InArgument>
+                          </Assign.Value>
+                        </Assign>
+                      </Sequence>
+                    </ui:CommentOut.Body>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:CommentOut>
+                  <ui:CommentOut DisplayName="Delete and save" sap:VirtualizedContainerService.HintSize="492,52" sap2010:WorkflowViewState.IdRef="CommentOut_3">
+                    <ui:CommentOut.Body>
+                      <Sequence DisplayName="Ignored Activities" sap:VirtualizedContainerService.HintSize="546,575" sap2010:WorkflowViewState.IdRef="Sequence_22">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:InvokeCode sap2010:Annotation.AnnotationText="Delete all files with extension .xlsx" Code="Array.ForEach(Directory.GetFiles(Path, &quot;*.xlsx&quot;), sub(x) File.Delete(x))" ContinueOnError="True" DisplayName="Invoke code - Delete screenshots" sap:VirtualizedContainerService.HintSize="484,94" sap2010:WorkflowViewState.IdRef="InvokeCode_1">
+                          <ui:InvokeCode.Arguments>
+                            <InArgument x:TypeArguments="x:String" x:Key="Path">[DownloadFileInfo.DirectoryName]</InArgument>
+                          </ui:InvokeCode.Arguments>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:InvokeCode>
+                        <ui:WindowScope ApplicationWindow="{x:Null}" SearchScope="{x:Null}" Window="{x:Null}" sap2010:Annotation.AnnotationText="Download window" DisplayName="Attach Window - Save As Window" sap:VirtualizedContainerService.HintSize="484,330" sap2010:WorkflowViewState.IdRef="WindowScope_1" InformativeScreenshot="07030c39e15a4b428609cb443c8b703a" Selector="&lt;wnd app='chrome.exe' cls='#32770' title='Save As' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;Timeout_long&quot;).ToString)]">
+                          <ui:WindowScope.Body>
+                            <ActivityAction x:TypeArguments="x:Object">
+                              <ActivityAction.Argument>
+                                <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
+                              </ActivityAction.Argument>
+                              <Sequence sap2010:Annotation.AnnotationText="Download report giving path and save" DisplayName="Do - Download file" sap:VirtualizedContainerService.HintSize="450,112" sap2010:WorkflowViewState.IdRef="Sequence_21">
+                                <sap:WorkflowViewStateService.ViewState>
+                                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                  </scg:Dictionary>
+                                </sap:WorkflowViewStateService.ViewState>
+                                <ui:TypeInto DelayBetweenKeys="{x:Null}" DelayMS="{x:Null}" SendWindowMessages="{x:Null}" SimulateType="{x:Null}" Activate="True" AlterIfDisabled="True" ClickBeforeTyping="True" DelayBefore="[Convert.ToInt32(in_Config(&quot;DelayMinimum&quot;).ToString)]" DisplayName="Type Into - FileName" EmptyField="True" sap:VirtualizedContainerService.HintSize="200,51" sap2010:WorkflowViewState.IdRef="TypeInto_4" Text="[FileName]">
+                                  <ui:TypeInto.Target>
+                                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="d5857e92-ad2d-44dd-b145-32d7e91a723b" InformativeScreenshot="b6d1c346dde33f3808bd384e66b445e8" Selector="&lt;wnd aaname='Explorer Pane' cls='DirectUIHWND' /&gt;&lt;wnd aaname='File name:' cls='ComboBox' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;Timeout_Medium&quot;).ToString)]" WaitForReady="COMPLETE" />
+                                  </ui:TypeInto.Target>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </ui:TypeInto>
+                                <ui:Click SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" DelayBefore="[Convert.ToInt32(in_Config(&quot;DelayMinimum&quot;).ToString)]" DelayMS="[Convert.ToInt32(in_Config(&quot;DelayMedium&quot;).ToString)]" DisplayName="Click - Download icon" sap:VirtualizedContainerService.HintSize="200,51" sap2010:WorkflowViewState.IdRef="Click_11" KeyModifiers="None" MouseButton="BTN_LEFT">
+                                  <ui:Click.CursorPosition>
+                                    <ui:CursorPosition Position="Center">
+                                      <ui:CursorPosition.OffsetX>
+                                        <InArgument x:TypeArguments="x:Int32" />
+                                      </ui:CursorPosition.OffsetX>
+                                      <ui:CursorPosition.OffsetY>
+                                        <InArgument x:TypeArguments="x:Int32" />
+                                      </ui:CursorPosition.OffsetY>
+                                    </ui:CursorPosition>
+                                  </ui:Click.CursorPosition>
+                                  <ui:Click.Target>
+                                    <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="4e040231-c2c3-4f5d-99ee-1083ace1d2cb" InformativeScreenshot="b3f2f4c4855f604a84e96949d03b1999" Selector="&lt;wnd aaname='Save' cls='Button' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;Timeout_Medium&quot;).ToString)]" WaitForReady="COMPLETE" />
+                                  </ui:Click.Target>
+                                  <sap:WorkflowViewStateService.ViewState>
+                                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                                    </scg:Dictionary>
+                                  </sap:WorkflowViewStateService.ViewState>
+                                </ui:Click>
+                                <n:LE_Log Result="{x:Null}" DisplayName="Log - Give FileName" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="LE_Log_22" LogLevel="Info" LogMessage="Downloading file, Give filename" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+                              </Sequence>
+                            </ActivityAction>
+                          </ui:WindowScope.Body>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                              <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:WindowScope>
+                      </Sequence>
+                    </ui:CommentOut.Body>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:CommentOut>
+                  <If sap2010:Annotation.AnnotationText="Check if file downloaded or not" Condition="[File.Exists(DownloadFileInfo.FullName)]" DisplayName="If - Check file downloded or not" sap:VirtualizedContainerService.HintSize="492,94" sap2010:WorkflowViewState.IdRef="If_8">
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                    <If.Then>
+                      <n:LE_Log Result="{x:Null}" DisplayName="Log - Downloaded" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="LE_Log_23" LogLevel="Info" LogMessage="Paypal report downloaded successfully" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+                    </If.Then>
+                    <If.Else>
+                      <Sequence sap2010:Annotation.AnnotationText="If failed to downlaod report then throw exception" DisplayName="Failed to download report" sap:VirtualizedContainerService.HintSize="200,108" sap2010:WorkflowViewState.IdRef="Sequence_23">
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <n:LE_Log Result="{x:Null}" DisplayName="Log - Failed to download" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="LE_Log_24" LogLevel="Warn" LogMessage="Failed to download report" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+                        <Throw DisplayName="Throw - Failed to download" Exception="[New BusinessRuleException(&quot;Failed to download report&quot;)]" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Throw_6" />
+                      </Sequence>
+                    </If.Else>
+                  </If>
+                </Sequence>
+              </ActivityAction>
+            </ui:BrowserScope.Body>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:BrowserScope>
+        </Sequence>
+      </TryCatch.Try>
+      <TryCatch.Catches>
+        <Catch x:TypeArguments="ui:BusinessRuleException" sap:VirtualizedContainerService.HintSize="654,21" sap2010:WorkflowViewState.IdRef="Catch`1_1">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ActivityAction x:TypeArguments="ui:BusinessRuleException">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="ui:BusinessRuleException" Name="Exception" />
+            </ActivityAction.Argument>
+            <Sequence sap2010:Annotation.AnnotationText="-Log business exception-" DisplayName="Business Exception" sap:VirtualizedContainerService.HintSize="450,112" sap2010:WorkflowViewState.IdRef="Sequence_3">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <n:LE_Log Result="{x:Null}" DisplayName="Log - Business exception" sap:VirtualizedContainerService.HintSize="334,22" sap2010:WorkflowViewState.IdRef="LE_Log_1" LogLevel="Warn" LogMessage="[Exception.Message + &quot; at &quot; +Exception.Source]" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="-Take screenshot-" DisplayName="Invoke TakeScreenshot workflow" sap:VirtualizedContainerService.HintSize="334,143" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_2" UnSafe="False" WorkflowFileName="Framework\TakeScreenshot.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_Folder">[in_Config("ExScreenshotsFolderPath").ToString]</InArgument>
+                  <InOutArgument x:TypeArguments="x:String" x:Key="io_FilePath" />
+                </ui:InvokeWorkflowFile.Arguments>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </ui:InvokeWorkflowFile>
+              <Sequence sap2010:Annotation.AnnotationText="Logout from paypal an close browser" DisplayName="Logout - Paypal" sap:VirtualizedContainerService.HintSize="334,482" sap2010:WorkflowViewState.IdRef="Sequence_33">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <n:LE_Log Result="{x:Null}" DisplayName="Log - Logout" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="LE_Log_32" LogLevel="Info" LogMessage="Logout from paypal" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+                <ui:BrowserScope Browser="{x:Null}" SearchScope="{x:Null}" UiBrowser="{x:Null}" sap2010:Annotation.AnnotationText="-Paypal Portal-" BrowserType="Chrome" ContinueOnError="True" DisplayName="Attach Browser - Paypal Portal" sap:VirtualizedContainerService.HintSize="200,82" sap2010:WorkflowViewState.IdRef="BrowserScope_4" InformativeScreenshot="1de90176b18ca558af17a1ce1480e4b5" Selector="&lt;html app='chrome.exe' title='*PayPal*' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;Timeout_Short&quot;).ToString)]">
+                  <ui:BrowserScope.Body>
+                    <ActivityAction x:TypeArguments="x:Object">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
+                      </ActivityAction.Argument>
+                      <Sequence sap2010:Annotation.AnnotationText="-Logout from paypal and close the current tab-" DisplayName="Do - Logout" sap:VirtualizedContainerService.HintSize="200,108" sap2010:WorkflowViewState.IdRef="Sequence_32">
+                        <Sequence.Variables>
+                          <Variable x:TypeArguments="x:Boolean" Name="isPageLoaded" />
+                          <Variable x:TypeArguments="x:Boolean" Name="isLoginSuccess" />
+                          <Variable x:TypeArguments="x:Boolean" Name="isDisputesExists" />
+                          <Variable x:TypeArguments="x:String" Name="FileName" />
+                          <Variable x:TypeArguments="s:DateTime" Name="DownloadDate" />
+                          <Variable x:TypeArguments="x:String" Name="DisputeDate" />
+                          <Variable x:TypeArguments="x:String" Name="DownloadDateinString" />
+                          <Variable x:TypeArguments="si:FileInfo" Name="DownloadFileInfo" />
+                        </Sequence.Variables>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:Click SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" ContinueOnError="True" DelayBefore="[Convert.ToInt32(in_Config(&quot;DelayMinimum&quot;).ToString)]" DelayMS="[Convert.ToInt32(in_Config(&quot;DelayShort&quot;).ToString)]" DisplayName="Click -  Logout" sap:VirtualizedContainerService.HintSize="200,51" sap2010:WorkflowViewState.IdRef="Click_18" KeyModifiers="None" MouseButton="BTN_LEFT">
+                          <ui:Click.CursorPosition>
+                            <ui:CursorPosition Position="Center">
+                              <ui:CursorPosition.OffsetX>
+                                <InArgument x:TypeArguments="x:Int32" />
+                              </ui:CursorPosition.OffsetX>
+                              <ui:CursorPosition.OffsetY>
+                                <InArgument x:TypeArguments="x:Int32" />
+                              </ui:CursorPosition.OffsetY>
+                            </ui:CursorPosition>
+                          </ui:Click.CursorPosition>
+                          <ui:Click.Target>
+                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="a0e02cb3-fbbe-4992-b9c8-6a797c85d4cc" InformativeScreenshot="63236eb19f1d417e8cc990cdb3d8c261" Selector="&lt;webctrl aaname='*Log out*' tag='A' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;Timeout_Short&quot;).ToString)]" WaitForReady="COMPLETE" />
+                          </ui:Click.Target>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:Click>
+                        <ui:CloseTab Browser="{x:Null}" DisplayName="Close Tab - Current tab" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="CloseTab_3" />
+                      </Sequence>
+                    </ActivityAction>
+                  </ui:BrowserScope.Body>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:BrowserScope>
+                <Delay DisplayName="Delay - 3S" Duration="[TimeSpan.FromMilliseconds(Convert.ToDouble(in_Config(&quot;DelayShort&quot;).ToString))]" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Delay_3" />
+                <ui:CloseWindow UseWindow="{x:Null}" ContinueOnError="True" DisplayName="Close Window - Chrome" sap:VirtualizedContainerService.HintSize="200,51" sap2010:WorkflowViewState.IdRef="CloseWindow_3" InformativeScreenshot="1de90176b18ca558af17a1ce1480e4b5" Selector="&lt;html app='chrome.exe' title='*' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;Timeout_Minimum&quot;).ToString)]" WaitForReady="COMPLETE">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:CloseWindow>
+                <n:LE_Log Result="{x:Null}" DisplayName="Log - Logout and close" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="LE_Log_33" LogLevel="Info" LogMessage="Loged out and chrome closed" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+              </Sequence>
+              <Rethrow DisplayName="Rethrow - Business Exception" sap:VirtualizedContainerService.HintSize="334,22" sap2010:WorkflowViewState.IdRef="Rethrow_1" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+        <Catch x:TypeArguments="s:Exception" sap:VirtualizedContainerService.HintSize="654,21" sap2010:WorkflowViewState.IdRef="Catch`1_2">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <ActivityAction x:TypeArguments="s:Exception">
+            <ActivityAction.Argument>
+              <DelegateInArgument x:TypeArguments="s:Exception" Name="Exception" />
+            </ActivityAction.Argument>
+            <Sequence sap2010:Annotation.AnnotationText="-Log exception-" DisplayName="System Exception" sap:VirtualizedContainerService.HintSize="450,112" sap2010:WorkflowViewState.IdRef="Sequence_4">
+              <sap:WorkflowViewStateService.ViewState>
+                <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                  <x:Boolean x:Key="IsExpanded">True</x:Boolean>
+                  <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                  <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                </scg:Dictionary>
+              </sap:WorkflowViewStateService.ViewState>
+              <n:LE_Log Result="{x:Null}" DisplayName="Log - Exception" sap:VirtualizedContainerService.HintSize="334,22" sap2010:WorkflowViewState.IdRef="LE_Log_2" LogLevel="Warn" LogMessage="[Exception.Message + &quot; at &quot; + Exception.Source]" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+              <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="-Take screenshot-" DisplayName="Invoke TakeScreenshot workflow" sap:VirtualizedContainerService.HintSize="334,143" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_1" UnSafe="False" WorkflowFileName="Framework\TakeScreenshot.xaml">
+                <ui:InvokeWorkflowFile.Arguments>
+                  <InArgument x:TypeArguments="x:String" x:Key="in_Folder">[in_Config("ExScreenshotsFolderPath").ToString]</InArgument>
+                  <InOutArgument x:TypeArguments="x:String" x:Key="io_FilePath" />
+                </ui:InvokeWorkflowFile.Arguments>
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+              </ui:InvokeWorkflowFile>
+              <Sequence sap2010:Annotation.AnnotationText="Logout from paypal an close browser" DisplayName="Logout - Paypal" sap:VirtualizedContainerService.HintSize="334,482" sap2010:WorkflowViewState.IdRef="Sequence_40">
+                <sap:WorkflowViewStateService.ViewState>
+                  <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                    <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                    <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                  </scg:Dictionary>
+                </sap:WorkflowViewStateService.ViewState>
+                <n:LE_Log Result="{x:Null}" DisplayName="Log - Logout" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="LE_Log_39" LogLevel="Info" LogMessage="Logout from paypal" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+                <ui:BrowserScope Browser="{x:Null}" SearchScope="{x:Null}" UiBrowser="{x:Null}" sap2010:Annotation.AnnotationText="-Paypal Portal-" BrowserType="Chrome" ContinueOnError="True" DisplayName="Attach Browser - Paypal Portal" sap:VirtualizedContainerService.HintSize="200,82" sap2010:WorkflowViewState.IdRef="BrowserScope_5" InformativeScreenshot="1de90176b18ca558af17a1ce1480e4b5" Selector="&lt;html app='chrome.exe' title='*PayPal*' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;Timeout_Short&quot;).ToString)]">
+                  <ui:BrowserScope.Body>
+                    <ActivityAction x:TypeArguments="x:Object">
+                      <ActivityAction.Argument>
+                        <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
+                      </ActivityAction.Argument>
+                      <Sequence sap2010:Annotation.AnnotationText="-Logout from paypal and close the current tab-" DisplayName="Do - Logout" sap:VirtualizedContainerService.HintSize="200,108" sap2010:WorkflowViewState.IdRef="Sequence_39">
+                        <Sequence.Variables>
+                          <Variable x:TypeArguments="x:Boolean" Name="isPageLoaded" />
+                          <Variable x:TypeArguments="x:Boolean" Name="isLoginSuccess" />
+                          <Variable x:TypeArguments="x:Boolean" Name="isDisputesExists" />
+                          <Variable x:TypeArguments="x:String" Name="FileName" />
+                          <Variable x:TypeArguments="s:DateTime" Name="DownloadDate" />
+                          <Variable x:TypeArguments="x:String" Name="DisputeDate" />
+                          <Variable x:TypeArguments="x:String" Name="DownloadDateinString" />
+                          <Variable x:TypeArguments="si:FileInfo" Name="DownloadFileInfo" />
+                        </Sequence.Variables>
+                        <sap:WorkflowViewStateService.ViewState>
+                          <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                            <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                            <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                          </scg:Dictionary>
+                        </sap:WorkflowViewStateService.ViewState>
+                        <ui:Click SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" ContinueOnError="True" DelayBefore="[Convert.ToInt32(in_Config(&quot;DelayMinimum&quot;).ToString)]" DelayMS="[Convert.ToInt32(in_Config(&quot;DelayShort&quot;).ToString)]" DisplayName="Click -  Logout" sap:VirtualizedContainerService.HintSize="200,51" sap2010:WorkflowViewState.IdRef="Click_25" KeyModifiers="None" MouseButton="BTN_LEFT">
+                          <ui:Click.CursorPosition>
+                            <ui:CursorPosition Position="Center">
+                              <ui:CursorPosition.OffsetX>
+                                <InArgument x:TypeArguments="x:Int32" />
+                              </ui:CursorPosition.OffsetX>
+                              <ui:CursorPosition.OffsetY>
+                                <InArgument x:TypeArguments="x:Int32" />
+                              </ui:CursorPosition.OffsetY>
+                            </ui:CursorPosition>
+                          </ui:Click.CursorPosition>
+                          <ui:Click.Target>
+                            <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="a0e02cb3-fbbe-4992-b9c8-6a797c85d4cc" InformativeScreenshot="63236eb19f1d417e8cc990cdb3d8c261" Selector="&lt;webctrl aaname='*Log out*' tag='A' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;Timeout_Short&quot;).ToString)]" WaitForReady="COMPLETE" />
+                          </ui:Click.Target>
+                          <sap:WorkflowViewStateService.ViewState>
+                            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                            </scg:Dictionary>
+                          </sap:WorkflowViewStateService.ViewState>
+                        </ui:Click>
+                        <ui:CloseTab Browser="{x:Null}" DisplayName="Close Tab - Current tab" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="CloseTab_4" />
+                      </Sequence>
+                    </ActivityAction>
+                  </ui:BrowserScope.Body>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:BrowserScope>
+                <Delay DisplayName="Delay - 3S" Duration="[TimeSpan.FromMilliseconds(Convert.ToDouble(in_Config(&quot;DelayShort&quot;).ToString))]" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Delay_4" />
+                <ui:CloseWindow UseWindow="{x:Null}" ContinueOnError="True" DisplayName="Close Window - Chrome" sap:VirtualizedContainerService.HintSize="200,51" sap2010:WorkflowViewState.IdRef="CloseWindow_4" InformativeScreenshot="1de90176b18ca558af17a1ce1480e4b5" Selector="&lt;html app='chrome.exe' title='*' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;Timeout_Minimum&quot;).ToString)]" WaitForReady="COMPLETE">
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                </ui:CloseWindow>
+                <n:LE_Log Result="{x:Null}" DisplayName="Log - Logout and close" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="LE_Log_40" LogLevel="Info" LogMessage="Loged out and chrome closed" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+              </Sequence>
+              <Rethrow DisplayName="Rethrow - Exception" sap:VirtualizedContainerService.HintSize="334,22" sap2010:WorkflowViewState.IdRef="Rethrow_2" />
+            </Sequence>
+          </ActivityAction>
+        </Catch>
+      </TryCatch.Catches>
+      <TryCatch.Finally>
+        <Sequence sap2010:Annotation.AnnotationText="Logout from paypal an close browser" DisplayName="Logout - Paypal" sap:VirtualizedContainerService.HintSize="242,482" sap2010:WorkflowViewState.IdRef="Sequence_42">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <n:LE_Log Result="{x:Null}" DisplayName="Log - Logout" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="LE_Log_41" LogLevel="Info" LogMessage="Logout from paypal" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+          <ui:BrowserScope Browser="{x:Null}" SearchScope="{x:Null}" UiBrowser="{x:Null}" sap2010:Annotation.AnnotationText="-Paypal Portal-" BrowserType="Chrome" ContinueOnError="True" DisplayName="Attach Browser - Paypal Portal" sap:VirtualizedContainerService.HintSize="200,82" sap2010:WorkflowViewState.IdRef="BrowserScope_6" InformativeScreenshot="1de90176b18ca558af17a1ce1480e4b5" Selector="&lt;html app='chrome.exe' title='*PayPal*' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;Timeout_Short&quot;).ToString)]">
+            <ui:BrowserScope.Body>
+              <ActivityAction x:TypeArguments="x:Object">
+                <ActivityAction.Argument>
+                  <DelegateInArgument x:TypeArguments="x:Object" Name="ContextTarget" />
+                </ActivityAction.Argument>
+                <Sequence sap2010:Annotation.AnnotationText="-Logout from paypal and close the current tab-" DisplayName="Do - Logout" sap:VirtualizedContainerService.HintSize="200,108" sap2010:WorkflowViewState.IdRef="Sequence_41">
+                  <Sequence.Variables>
+                    <Variable x:TypeArguments="x:Boolean" Name="isPageLoaded" />
+                    <Variable x:TypeArguments="x:Boolean" Name="isLoginSuccess" />
+                    <Variable x:TypeArguments="x:Boolean" Name="isDisputesExists" />
+                    <Variable x:TypeArguments="x:String" Name="FileName" />
+                    <Variable x:TypeArguments="s:DateTime" Name="DownloadDate" />
+                    <Variable x:TypeArguments="x:String" Name="DisputeDate" />
+                    <Variable x:TypeArguments="x:String" Name="DownloadDateinString" />
+                    <Variable x:TypeArguments="si:FileInfo" Name="DownloadFileInfo" />
+                  </Sequence.Variables>
+                  <sap:WorkflowViewStateService.ViewState>
+                    <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                      <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                      <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+                    </scg:Dictionary>
+                  </sap:WorkflowViewStateService.ViewState>
+                  <ui:Click SendWindowMessages="{x:Null}" SimulateClick="{x:Null}" AlterIfDisabled="True" ClickType="CLICK_SINGLE" ContinueOnError="True" DelayBefore="[Convert.ToInt32(in_Config(&quot;DelayMinimum&quot;).ToString)]" DelayMS="[Convert.ToInt32(in_Config(&quot;DelayShort&quot;).ToString)]" DisplayName="Click -  Logout" sap:VirtualizedContainerService.HintSize="200,51" sap2010:WorkflowViewState.IdRef="Click_26" KeyModifiers="None" MouseButton="BTN_LEFT">
+                    <ui:Click.CursorPosition>
+                      <ui:CursorPosition Position="Center">
+                        <ui:CursorPosition.OffsetX>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:CursorPosition.OffsetX>
+                        <ui:CursorPosition.OffsetY>
+                          <InArgument x:TypeArguments="x:Int32" />
+                        </ui:CursorPosition.OffsetY>
+                      </ui:CursorPosition>
+                    </ui:Click.CursorPosition>
+                    <ui:Click.Target>
+                      <ui:Target ClippingRegion="{x:Null}" Element="{x:Null}" Id="a0e02cb3-fbbe-4992-b9c8-6a797c85d4cc" InformativeScreenshot="63236eb19f1d417e8cc990cdb3d8c261" Selector="&lt;webctrl aaname='*Log out*' tag='A' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;Timeout_Short&quot;).ToString)]" WaitForReady="COMPLETE" />
+                    </ui:Click.Target>
+                    <sap:WorkflowViewStateService.ViewState>
+                      <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                        <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                        <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                      </scg:Dictionary>
+                    </sap:WorkflowViewStateService.ViewState>
+                  </ui:Click>
+                  <ui:CloseTab Browser="{x:Null}" DisplayName="Close Tab - Current tab" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="CloseTab_5" />
+                </Sequence>
+              </ActivityAction>
+            </ui:BrowserScope.Body>
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+                <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:BrowserScope>
+          <Delay DisplayName="Delay - 3S" Duration="[TimeSpan.FromMilliseconds(Convert.ToDouble(in_Config(&quot;DelayShort&quot;).ToString))]" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Delay_5" />
+          <ui:CloseWindow UseWindow="{x:Null}" ContinueOnError="True" DisplayName="Close Window - Chrome" sap:VirtualizedContainerService.HintSize="200,51" sap2010:WorkflowViewState.IdRef="CloseWindow_5" InformativeScreenshot="1de90176b18ca558af17a1ce1480e4b5" Selector="&lt;html app='chrome.exe' title='*' /&gt;" TimeoutMS="[Convert.ToInt32(in_Config(&quot;Timeout_Minimum&quot;).ToString)]" WaitForReady="COMPLETE">
+            <sap:WorkflowViewStateService.ViewState>
+              <scg:Dictionary x:TypeArguments="x:String, x:Object">
+                <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+                <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              </scg:Dictionary>
+            </sap:WorkflowViewStateService.ViewState>
+          </ui:CloseWindow>
+          <n:LE_Log Result="{x:Null}" DisplayName="Log - Logout and close" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="LE_Log_42" LogLevel="Info" LogMessage="Loged out and chrome closed" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+        </Sequence>
+      </TryCatch.Finally>
+    </TryCatch>
+    <If sap2010:Annotation.AnnotationText="Check if report downloaded ot not, If Yes modify and create new one." Condition="[File.Exists(DownloadFileInfo.FullName)]" DisplayName="If - Check report downloaded" sap:VirtualizedContainerService.HintSize="688,109" sap2010:WorkflowViewState.IdRef="If_11">
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+      <If.Then>
+        <ui:InvokeWorkflowFile ArgumentsVariable="{x:Null}" ContinueOnError="{x:Null}" sap2010:Annotation.AnnotationText="Check if report downloaded ot not, If Yes modify and create new one." DisplayName="Invoke Chargeback_ModifyReport_Paypal workflow" sap:VirtualizedContainerService.HintSize="200,108" sap2010:WorkflowViewState.IdRef="InvokeWorkflowFile_3" UnSafe="False" WorkflowFileName="Modules\Portal\Chargeback_ModifyReport_Paypal.xaml">
+          <ui:InvokeWorkflowFile.Arguments>
+            <InArgument x:TypeArguments="scg:Dictionary(x:String, x:Object)" x:Key="in_Config">[in_Config]</InArgument>
+            <InArgument x:TypeArguments="x:String" x:Key="in_FilePath">[DownloadFileInfo.FullName]</InArgument>
+            <InArgument x:TypeArguments="s:DateTime" x:Key="in_ProcessDate">[in_ProcessDate]</InArgument>
+            <OutArgument x:TypeArguments="si:FileInfo" x:Key="out_ReportInfo">[out_ReportInfo]</OutArgument>
+          </ui:InvokeWorkflowFile.Arguments>
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+        </ui:InvokeWorkflowFile>
+      </If.Then>
+      <If.Else>
+        <Sequence sap2010:Annotation.AnnotationText="Report not downloaded then throw exception" DisplayName="No report" sap:VirtualizedContainerService.HintSize="200,108" sap2010:WorkflowViewState.IdRef="Sequence_43">
+          <sap:WorkflowViewStateService.ViewState>
+            <scg:Dictionary x:TypeArguments="x:String, x:Object">
+              <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+              <x:Boolean x:Key="IsPinned">False</x:Boolean>
+              <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+            </scg:Dictionary>
+          </sap:WorkflowViewStateService.ViewState>
+          <n:LE_Log Result="{x:Null}" DisplayName="Log - No Report" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="LE_Log_43" LogLevel="Warn" LogMessage="Paypal report not downloaded" LogPath="[in_Config(&quot;Log_FilePath&quot;).ToString]" />
+          <Throw DisplayName="Throw - No report" Exception="[new BusinessRuleException(&quot;Report not downloaded&quot;)]" sap:VirtualizedContainerService.HintSize="200,22" sap2010:WorkflowViewState.IdRef="Throw_8" />
+        </Sequence>
+      </If.Else>
+    </If>
+    <ui:InvokeCode sap2010:Annotation.AnnotationText="Delete all files with extension .xlsx" Code="If System.IO.File.Exists(FilePath) Then&#xA;&#x9;System.IO.File.Delete(FilePath)&#xA;End If" ContinueOnError="True" DisplayName="Invoke code - Delete screenshots" sap:VirtualizedContainerService.HintSize="688,94" sap2010:WorkflowViewState.IdRef="InvokeCode_2">
+      <ui:InvokeCode.Arguments>
+        <InArgument x:TypeArguments="x:String" x:Key="FilePath">[DownloadFileInfo.FullName]</InArgument>
+      </ui:InvokeCode.Arguments>
+      <sap:WorkflowViewStateService.ViewState>
+        <scg:Dictionary x:TypeArguments="x:String, x:Object">
+          <x:Boolean x:Key="IsExpanded">False</x:Boolean>
+          <x:Boolean x:Key="IsPinned">False</x:Boolean>
+          <x:Boolean x:Key="IsAnnotationDocked">True</x:Boolean>
+        </scg:Dictionary>
+      </sap:WorkflowViewStateService.ViewState>
+    </ui:InvokeCode>
+  </Sequence>
+</Activity>

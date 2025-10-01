@@ -1,0 +1,6 @@
+{
+  "Name": "Chargeback_Dispatcher",
+  "ProjectType": "Process",
+  "Description": "Process to read chargeback detials frommails sent from aquiring banks and get required data and create a consolidated report",
+  "MainFile": "Main.xaml"
+}
